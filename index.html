@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planet Earth, Unwrapped — Population, Inequality, Carbon, Jobs, AI & Conflict</title>
+<meta name="description" content="Interactive 10-tab visual explorer of humanity's 8.2 billion people: where we live, life gaps, passports, flying, carbon & Big Tech, global jobs, AI divide, war & politics, and scale comparisons.">
+<meta property="og:title" content="Planet Earth, Unwrapped 🌍">
+<meta property="og:description" content="8.2 billion humans, 10 interactive visual tabs, 34 primary sources. Explore urbanization, passports, aviation, carbon, jobs, AI inequality, and conflict.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#6366F1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<style>
+:root {
+  --bg: #F6F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1F8;
+  --surface-3: #E2E8F0;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --border: #E2E8F0;
+  --accent: #6366F1;
+  --accent-2: #EC4899;
+  --teal: #0D9488;
+  --amber: #D97706;
+  --coral: #EA580C;
+  --rose: #E11D48;
+  --violet: #7C3AED;
+  --sky: #0284C7;
+  --emerald: #059669;
+  --slate: #64748B;
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --hero-grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 45%, #EC4899 100%);
+}
+[data-theme="dark"] {
+  --bg: #0B1020;
+  --surface: #131B33;
+  --surface-2: #1B2646;
+  --surface-3: #26345E;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border: #243256;
+  --accent: #818CF8;
+  --accent-2: #F472B6;
+  --teal: #2DD4BF;
+  --amber: #FBBF24;
+  --coral: #FB923C;
+  --rose: #FB7185;
+  --violet: #A78BFA;
+  --sky: #38BDF8;
+  --emerald: #34D399;
+  --slate: #94A3B8;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --hero-grad: linear-gradient(135deg, #312E81 0%, #581C87 50%, #9D174D 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 64px;
+}
+button, select, input { font-family: inherit; color: inherit; }
+
+/* Error Banner */
+#err-banner {
+  display: none;
+  background: #FEE2E2;
+  color: #991B1B;
+  padding: 12px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid #EF4444;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+/* Sticky Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+[data-theme="dark"] .topbar { background: rgba(11, 16, 32, 0.86); }
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--hero-grad);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.unit-toggle {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.unit-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+.unit-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.35);
+}
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.icon-btn:hover { transform: translateY(-1px); background: var(--surface-2); }
+
+/* Hero Banner */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 14px 0;
+}
+.hero {
+  background: var(--hero-grad);
+  border-radius: 26px;
+  padding: 24px;
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.18), transparent 55%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 8px;
+}
+.hero p {
+  font-size: 0.94rem;
+  opacity: 0.92;
+  max-width: 650px;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.28);
+  backdrop-filter: blur(6px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.earth-orbit {
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+}
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.orbit-ring { transform-origin: 60px 60px; animation: spinSlow 16s linear infinite; }
+
+/* Tab Navigation */
+.tab-bar-wrap {
+  position: sticky;
+  top: 57px;
+  z-index: 90;
+  background: var(--bg);
+  padding: 12px 0 10px;
+  margin-top: 6px;
+}
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+}
+.tab-btn:hover { color: var(--text); border-color: var(--accent); }
+.tab-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15,23,42,0.16);
+}
+.tab-panel { display: none; animation: fadeIn 0.25s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Pop animation when toggling Numbers / Percent */
+@keyframes popVal {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+.pop-anim .kpi-val, .pop-anim .bar-val, .pop-anim .ring-val, .pop-anim .dyn-num {
+  animation: popVal 0.32s ease;
+}
+
+/* Bento Cards & Grids */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  grid-column: span 12;
+}
+.col-6 { grid-column: span 6; }
+.col-4 { grid-column: span 4; }
+.col-8 { grid-column: span 8; }
+.col-5 { grid-column: span 5; }
+.col-7 { grid-column: span 7; }
+@media (max-width: 860px) {
+  .col-6, .col-4, .col-8, .col-5, .col-7 { grid-column: span 12; }
+  .hero { grid-template-columns: 1fr; }
+  .earth-orbit { display: none; }
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.kpi-val {
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.kpi-sub {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* Pill Toggles */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Legends */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+}
+.legend-item.clickable { cursor: pointer; }
+.legend-item.clickable.active { border-color: var(--text); }
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Mobile-Bulletproof 10x10 SVG Pictorial Waffle */
+.waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-width: 440px;
+  margin: 8px auto;
+}
+.waffle-cell {
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  transition: transform 0.15s ease;
+}
+.waffle-cell svg {
+  width: 100%;
+  height: 100%;
+  max-width: 24px;
+  max-height: 24px;
+  display: block;
+}
+@keyframes pulseFly {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225,29,72,0.55); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(225,29,72,0); }
+}
+.waffle-cell.pulse {
+  animation: pulseFly 1.6s infinite;
+  background: rgba(225,29,72,0.16);
+  border: 1.5px solid var(--rose);
+}
+
+/* Bars */
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-row {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.bar-row.clickable { cursor: pointer; }
+.bar-row.clickable:hover { border-color: var(--accent); transform: translateX(2px); }
+.bar-row.selected { border-color: var(--accent); background: var(--surface); box-shadow: var(--shadow); }
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+}
+.bar-name { font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bar-val { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-track {
+  height: 11px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.bar-fill-seg { height: 100%; transition: width 0.35s ease; }
+.bar-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 5px; }
+
+/* Tags, Glossary & Citations */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.badge-official { background: rgba(13,148,136,0.14); color: var(--teal); }
+.badge-est { background: rgba(217,119,6,0.16); color: var(--amber); }
+.badge-rose { background: rgba(225,29,72,0.14); color: var(--rose); }
+.badge-violet { background: rgba(124,58,237,0.14); color: var(--violet); }
+
+.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(99,102,241,0.12);
+  border: none;
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin-left: 3px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.cite:hover { background: var(--accent); color: #FFFFFF; }
+
+.term {
+  border-bottom: 1.5px dotted var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.term::after {
+  content: "ⓘ";
+  font-size: 0.72em;
+  color: var(--accent);
+}
+
+/* Info / Callout Box */
+.callout {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 13px 15px;
+  font-size: 0.86rem;
+}
+.cross-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.jump-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Mini Grids inside Cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+.mini-tile {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+.mini-tile h4 { font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; }
+.mini-tile p { font-size: 0.78rem; color: var(--text-muted); }
+
+/* Sliders & Simulators */
+.slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.slider-row input[type="range"] {
+  grid-column: span 2;
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Random Human & Quiz */
+.human-card {
+  background: var(--hero-grad);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 18px;
+}
+.human-traits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.trait {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 0.8rem;
+}
+.trait span { display: block; font-size: 0.68rem; text-transform: uppercase; opacity: 0.85; font-weight: 700; }
+.trait strong { font-size: 0.88rem; }
+
+.quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.15s ease;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { background: rgba(5,150,105,0.18); border-color: var(--emerald); color: var(--emerald); }
+.quiz-opt.wrong { background: rgba(225,29,72,0.14); border-color: var(--rose); color: var(--rose); }
+
+/* Modals & Drawers */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: none;
+  justify-content: flex-end;
+}
+.drawer-overlay.open { display: flex; }
+.drawer {
+  background: var(--surface);
+  color: var(--text);
+  width: min(440px, 94vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.search-input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+.source-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  transition: box-shadow 0.3s ease;
+}
+.source-card.flash { box-shadow: 0 0 0 3px var(--accent); }
+.source-card a { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 0.82rem; }
+.source-card a:hover { text-decoration: underline; }
+
+/* Confetti */
+.confetti-piece {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  top: -12px;
+  z-index: 999;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFall 1.8s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(680deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div id="err-banner"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">🌍</div>
+      <div>Planet Earth, Unwrapped</div>
+    </div>
+    <div class="controls">
+      <div class="unit-toggle" role="group" aria-label="Unit Mode">
+        <button class="unit-btn active" data-unit="num">123 Numbers</button>
+        <button class="unit-btn" data-unit="pct">% Percent</button>
+      </div>
+      <button class="icon-btn" id="open-glossary">📖 Glossary (31)</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app-root">
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>8.2 Billion Humans, One Wild Planet.</h1>
+      <p>Where we live, who gets to fly or hold a passport, who burns the carbon, what we work on, who has AI, and how war still echoes across generations.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">👥 8.20B People (2025–26)</span>
+        <span class="hero-pill">📊 10 Interactive Tabs</span>
+        <span class="hero-pill">📖 Tap Dotted ⓘ Terms to Define</span>
+        <span class="hero-pill">🔗 34 Primary Sources</span>
+      </div>
+    </div>
+    <svg class="earth-orbit" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="earthG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#2563EB"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="36" fill="url(#earthG)"/>
+      <path d="M40 42c6-4 14-3 17 3 2 5-3 9-2 15 1 5 8 7 6 14-2 5-10 8-16 4-8-5-11-28-5-36z" fill="#34D399" opacity="0.92"/>
+      <path d="M68 35c7 2 16 10 15 18-1 6-8 6-10 12-1 4 3 10-2 14-5 3-11-2-10-9 1-6 6-11 4-18-2-6-2-18 3-17z" fill="#34D399" opacity="0.88"/>
+      <g class="orbit-ring">
+        <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="112" cy="60" r="5" fill="#FDE047"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 10 Tabs -->
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" id="tab-bar">
+      <button class="tab-btn active" data-tab="t1">🏙️ Where We Live</button>
+      <button class="tab-btn" data-tab="t2">⚖️ Life Gaps</button>
+      <button class="tab-btn" data-tab="t3">🛂 Passports</button>
+      <button class="tab-btn" data-tab="t4">✈️ Flying</button>
+      <button class="tab-btn" data-tab="t5">🏭 Carbon & Tech</button>
+      <button class="tab-btn" data-tab="t6">💼 Global Jobs</button>
+      <button class="tab-btn" data-tab="t7">🤖 AI & Tech</button>
+      <button class="tab-btn" data-tab="t8">🕊️ War & Politics</button>
+      <button class="tab-btn" data-tab="t9">🧠 Scale Lab</button>
+      <button class="tab-btn" data-tab="t10">📚 Sources & Export</button>
+    </nav>
+  </div>
+
+  <!-- ================= TAB 1: SETTLEMENT ================= -->
+  <section class="tab-panel active" id="t1">
+    <div class="kpi-grid" id="t1-kpis"></div>
+    <div class="bento">
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">👥 100-Human Settlement Grid</div>
+            <div class="card-sub">Compare <span class="term" data-term="degurba">UN 3-Tier Standard</span> vs. <span class="term" data-term="natdef">National 2-Tier</span> <button class="cite" data-src="1">[1]</button></div>
+          </div>
+          <div class="pills" id="t1-mode-pills">
+            <button class="pill active" data-mode="3tier">UN 3-Tier</button>
+            <button class="pill" data-mode="2tier">National 2-Tier</button>
+          </div>
+        </div>
+        <div class="legend" id="t1-legend"></div>
+        <div class="waffle-grid" id="t1-waffle"></div>
+        <div class="callout" style="margin-top:12px;" id="t1-note"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⏳ 1950 vs. 2025 Urban Boom</div>
+            <div class="card-sub">Earth grew from 2.53B to 8.20B people — cities exploded <button class="cite" data-src="1">[1]</button><button class="cite" data-src="2">[2]</button></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--teal)"></span>Cities</span>
+          <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Towns & Suburbs</span>
+          <span class="legend-item"><span class="dot" style="background:var(--slate)"></span>Rural</span>
+        </div>
+        <div class="bar-list" id="t1-shift"></div>
+        <div class="card-title" style="margin-top:18px;font-size:0.95rem;">⚡ Fastest Urbanizing Regions (2000 → 2025)</div>
+        <div class="mini-grid" style="margin-top:10px;" id="t1-regions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: LIFE GAPS ================= -->
+  <section class="tab-panel" id="t2">
+    <div class="kpi-grid" id="t2-kpis"></div>
+    <div class="bento">
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⚖️ Core Global Life Gaps (De-Duplicated)</div>
+            <div class="card-sub">Tap any category chip to filter, or tap any bar to inspect on the 100-human grid</div>
+          </div>
+        </div>
+        <div class="legend" id="t2-filters"></div>
+        <div class="bar-list" id="t2-bars"></div>
+        <div class="cross-links">
+          <button class="jump-btn" data-jump="t3">🛂 Looking for Passports? → Tab 3</button>
+          <button class="jump-btn" data-jump="t4">✈️ Flying Divide? → Tab 4</button>
+          <button class="jump-btn" data-jump="t7">🤖 Offline & AI Divide? → Tab 7</button>
+        </div>
+      </div>
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="t2-insp-title">🔍 Tap a Life Gap</div>
+            <div class="card-sub" id="t2-insp-sub">Visualizing affected humans out of every 100</div>
+          </div>
+        </div>
+        <div class="legend" id="t2-insp-legend"></div>
+        <div class="waffle-grid" id="t2-waffle"></div>
+        <div class="callout" style="margin-top:12px;" id="t2-insp-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: PASSPORTS ================= -->
+  <section class="tab-panel" id="t3">
+    <div class="kpi-grid" id="t3-kpis"></div>
+    <div class="bento">
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🛂 Global Passport Grid</div>
+            <div class="card-sub">Each icon = 1% of humanity (~82M people) <span class="badge badge-est">Estimate</span> <button class="cite" data-src="9">[9]</button></div>
+          </div>
+        </div>
+        <div class="legend" id="t3-legend"></div>
+        <div class="waffle-grid" id="t3-waffle"></div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>🤯 The Passport Paradox:</strong> Japan has one of the world's most powerful passports (188 visa-free destinations), yet <strong>81.5%</strong> of Japanese citizens don't hold one. Meanwhile, <strong>86.5%</strong> of UK residents hold one largely because the UK has no national ID card. <button class="cite" data-src="10">[10]</button><button class="cite" data-src="11">[11]</button>
+        </div>
+      </div>
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🌎 Country Passport Ownership Benchmarks</div>
+            <div class="card-sub">India + China alone account for ~2.57B people without a valid passport <button class="cite" data-src="9">[9]</button><button class="cite" data-src="10">[10]</button></div>
+          </div>
+          <div class="pills" id="t3-sort">
+            <button class="pill active" data-sort="without">Most Without</button>
+            <button class="pill" data-sort="with">Most With</button>
+            <button class="pill" data-sort="pop">Total Pop</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--coral)"></span>Without Passport</span>
+          <span class="legend-item"><span class="dot" style="background:var(--teal)"></span>Has Valid Passport</span>
+        </div>
+        <div class="bar-list" id="t3-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: FLYING ================= -->
+  <section class="tab-panel" id="t4">
+    <div class="kpi-grid" id="t4-kpis"></div>
+    <div class="bento">
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">✈️ The 100-Person Sky Grid</div>
+            <div class="card-sub">The pulsing red plane is the Top 1% — responsible for <strong>50%</strong> of commercial flight CO₂ <button class="cite" data-src="12">[12]</button></div>
+          </div>
+        </div>
+        <div class="legend" id="t4-legend"></div>
+        <div class="waffle-grid" id="t4-waffle"></div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>💨 Offset Reality Check:</strong> Airlines retired voluntary offsets covering just <strong>0.62%</strong> of commercial aviation's ~950 Mt CO₂ emissions. <button class="cite" data-src="13">[13]</button><button class="cite" data-src="14">[14]</button>
+        </div>
+      </div>
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🧮 Your Flight Footprint Calculator</div>
+            <div class="card-sub">Slide how many round-trip flights you take in a year <button class="cite" data-src="12">[12]</button></div>
+          </div>
+        </div>
+        <div class="slider-row">
+          <span>🛫 Short-haul round trips (&lt;3 hrs, e.g. SG ↔ Bangkok)</span>
+          <span id="fl-s-val">1</span>
+          <input type="range" id="fl-s" min="0" max="15" value="1">
+        </div>
+        <div class="slider-row">
+          <span>✈️ Medium-haul round trips (3–6 hrs, e.g. SG ↔ Tokyo)</span>
+          <span id="fl-m-val">1</span>
+          <input type="range" id="fl-m" min="0" max="10" value="1">
+        </div>
+        <div class="slider-row">
+          <span>🌍 Long-haul round trips (8+ hrs, e.g. SG ↔ London/NY)</span>
+          <span id="fl-l-val">0</span>
+          <input type="range" id="fl-l" min="0" max="8" value="0">
+        </div>
+        <div class="mini-grid" id="fl-out" style="margin-top:10px;"></div>
+
+        <div class="card-title" style="margin-top:18px;font-size:0.96rem;">🔻 Flyer-to-Emissions Funnel</div>
+        <div class="bar-list" style="margin-top:10px;" id="t4-funnel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: CARBON & CORPS ================= -->
+  <section class="tab-panel" id="t5">
+    <div class="kpi-grid" id="t5-kpis"></div>
+    <div class="bento">
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🌎 Top Country Emitters (Fossil CO₂)</div>
+            <div class="card-sub">Switch between Total Country Output vs. <span class="term" data-term="percapita">Per Person</span> <button class="cite" data-src="15">[15]</button></div>
+          </div>
+          <div class="pills" id="t5-cmode">
+            <button class="pill active" data-mode="total">Total / % Share</button>
+            <button class="pill" data-mode="pc">Per Person (t)</button>
+          </div>
+        </div>
+        <div class="bar-list" id="t5-countries"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🏭 Fossil Giants vs. Big Tech</div>
+            <div class="card-sub">See true scale, or zoom into <span class="term" data-term="scope2">Market vs. Location Scope 2</span> <button class="cite" data-src="16">[16]</button><button class="cite" data-src="17">[17]</button></div>
+          </div>
+          <div class="pills" id="t5-corpmode">
+            <button class="pill active" data-mode="all">True Scale</button>
+            <button class="pill" data-mode="tech">Zoom Big Tech</button>
+          </div>
+        </div>
+        <div class="pills" id="t5-scope-wrap" style="margin-bottom:10px;display:none;">
+          <button class="pill active" data-scope="mkt">Market-Based (After RECs)</button>
+          <button class="pill" data-scope="loc">Location-Based (Actual Grid)</button>
+        </div>
+        <div class="legend" id="t5-corp-legend"></div>
+        <div class="bar-list" id="t5-corps"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🌲 Carbon Credits vs. Global Fossil CO₂ (True Area Scale)</div>
+            <div class="card-sub">All 202 Mt of <span class="term" data-term="carboncredit">voluntary carbon credits</span> retired in a year cover just <strong>0.52%</strong> of Earth's 38,995 Mt fossil CO₂ <button class="cite" data-src="14">[14]</button><button class="cite" data-src="15">[15]</button></div>
+          </div>
+          <button class="jump-btn" data-jump="t9">⏱️ See 365-Day Carbon Clock → Scale Lab</button>
+        </div>
+        <svg viewBox="0 0 600 88" style="width:100%;height:auto;border-radius:14px;display:block;margin-bottom:12px;">
+          <rect x="0" y="0" width="600" height="88" rx="14" fill="#334155"/>
+          <text x="16" y="36" fill="#FFFFFF" font-size="14" font-weight="800">Global Fossil CO₂: 38,995 Mt (100%)</text>
+          <text x="16" y="58" fill="#CBD5E1" font-size="11.5">Entire dark block represents annual global fossil carbon emissions</text>
+          <rect x="572" y="14" width="16" height="17" rx="3" fill="#34D399"/>
+          <text x="564" y="27" text-anchor="end" fill="#34D399" font-size="11.5" font-weight="800">Credits: 202 Mt (0.52%) →</text>
+        </svg>
+        <div class="mini-grid">
+          <div class="mini-tile">
+            <h4>🇸🇬🇨🇭🇯🇵 <span class="term" data-term="art6">Paris Article 6.2</span> Buyers</h4>
+            <p>Switzerland, Singapore, Japan & South Korea are pioneering sovereign country-to-country credit deals (ITMO transfers) with host nations like Ghana, Peru & Thailand. <button class="cite" data-src="14">[14]</button></p>
+          </div>
+          <div class="mini-tile">
+            <h4>⚡ Big Tech Removal Boom</h4>
+            <p>Microsoft alone contracted <strong>30+ Mt</strong> of multi-year durable carbon removal (biochar, direct air capture, reforestation) — far outpacing traditional offsets. <button class="cite" data-src="17">[17]</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 6: GLOBAL JOBS ================= -->
+  <section class="tab-panel" id="t6">
+    <div class="kpi-grid" id="t6-kpis"></div>
+    <div class="bento">
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">👷 100-Worker Global Grid</div>
+            <div class="card-sub">3.61B employed humans worldwide (ILO 2025–26) <button class="cite" data-src="18">[18]</button><button class="cite" data-src="19">[19]</button></div>
+          </div>
+          <div class="pills" id="t6-lens">
+            <button class="pill active" data-lens="sector">Broad Sector</button>
+            <button class="pill" data-lens="skill">Skill Tier</button>
+            <button class="pill" data-lens="informal">Informality</button>
+          </div>
+        </div>
+        <div class="legend" id="t6-legend"></div>
+        <div class="waffle-grid" id="t6-waffle"></div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>🌾 The Farming Paradox (1991 → 2025):</strong> Farming dropped from <strong>42.7%</strong> to <strong>25.8%</strong> of jobs — yet the actual number of farmers barely fell (<strong>960M → 931M</strong>)! Services simply boomed from 794M to 1.84B. <button class="cite" data-src="18">[18]</button>
+        </div>
+      </div>
+
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🧩 All 14 Official Work Sub-Sectors (<span class="term" data-term="isic">ISIC Rev. 4</span>)</div>
+            <div class="card-sub">Tap a broad sector color chip to filter — all 14 sum to 100% of global jobs <button class="cite" data-src="18">[18]</button></div>
+          </div>
+        </div>
+        <div class="legend" id="t6-isic-filters"></div>
+        <div class="bar-list" id="t6-isic-bars"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🌍 12-Economy Sector Mix</div>
+            <div class="card-sub">How rich vs. developing economies split Agriculture, Industry & Services <button class="cite" data-src="18">[18]</button></div>
+          </div>
+          <div class="pills" id="t6-ecosort">
+            <button class="pill active" data-sort="serv">Most Services</button>
+            <button class="pill" data-sort="agri">Most Farming</button>
+            <button class="pill" data-sort="ind">Most Industry</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--sky)"></span>Services</span>
+          <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Industry</span>
+          <span class="legend-item"><span class="dot" style="background:var(--emerald)"></span>Agriculture</span>
+        </div>
+        <div class="bar-list" id="t6-eco-bars"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">✨ Iconic Specific Careers at Global Scale</div>
+            <div class="card-sub">Out of 3.61B global workers (Agriculture shown in sub-sectors above) <button class="cite" data-src="20">[20]</button><button class="cite" data-src="21">[21]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t6-careers"></div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>💻 Software Dev Range:</strong> Depending on strict professional devs (JetBrains: <strong>20.8M</strong>) vs. broader active coders (SlashData: <strong>36.5M</strong>), coders are just <strong>0.6%–1.0%</strong> of Earth's workforce! <button class="cite" data-src="21">[21]</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 7: AI & TECH ================= -->
+  <section class="tab-panel" id="t7">
+    <div class="kpi-grid" id="t7-kpis"></div>
+    <div class="bento">
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🔌 100-Chip AI & Tech Divide Grid</div>
+            <div class="card-sub">Switch lenses to see who's online, who owns the chips, and who uses AI <button class="cite" data-src="22">[22]</button><button class="cite" data-src="24">[24]</button></div>
+          </div>
+          <div class="pills" id="t7-lens">
+            <button class="pill active" data-lens="net">Internet</button>
+            <button class="pill" data-lens="compute">Compute</button>
+            <button class="pill" data-lens="traffic">GenAI Traffic</button>
+          </div>
+        </div>
+        <div class="legend" id="t7-legend"></div>
+        <div class="waffle-grid" id="t7-waffle"></div>
+        <div class="callout" style="margin-top:12px;" id="t7-waffle-note"></div>
+      </div>
+
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📱 Step Into Their Phone (Income Simulator)</div>
+            <div class="card-sub">Tap a country income tier to feel how different the internet & AI actually are <button class="cite" data-src="22">[22]</button><button class="cite" data-src="23">[23]</button><button class="cite" data-src="25">[25]</button></div>
+          </div>
+        </div>
+        <div class="pills" id="t7-sim-pills" style="margin-bottom:12px;">
+          <button class="pill active" data-tier="low">Low Income</button>
+          <button class="pill" data-tier="lmid">Lower-Middle</button>
+          <button class="pill" data-tier="umid">Upper-Middle</button>
+          <button class="pill" data-tier="high">High Income</button>
+        </div>
+        <div class="mini-grid" id="t7-sim-out"></div>
+
+        <div class="card-title" style="margin-top:18px;font-size:0.96rem;">🧱 4 Stacked Foundations: <span class="term" data-term="globalnorth">Global North vs. South</span></div>
+        <div class="bar-list" style="margin-top:10px;" id="t7-foundations"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🚀 Working-Age AI Diffusion (Q2 2026)</div>
+            <div class="card-sub">Small digital-first hubs lead adoption even over bigger AI superpowers <button class="cite" data-src="24">[24]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t7-diff"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">💰 Private AI Investment & Hardware Chasm (2025)</div>
+            <div class="card-sub">$581.7B total private AI funding — US takes nearly half <button class="cite" data-src="26">[26]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t7-cap"></div>
+        <div class="mini-grid" style="margin-top:12px;">
+          <div class="mini-tile">
+            <h4>🖥️ 20,000× Server Gap</h4>
+            <p>High-income countries host ~20,000× more cloud/AI compute per capita than low-income nations (&lt;0.1% of global data centers). <button class="cite" data-src="25">[25]</button></p>
+          </div>
+          <div class="mini-tile">
+            <h4>🗣️ English-First AI</h4>
+            <p>Over 90% of major LLM pre-training text is English/European languages, leaving billions in Africa & South Asia with weaker, costlier tokens. <button class="cite" data-src="25">[25]</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 8: WAR & POLITICS ================= -->
+  <section class="tab-panel" id="t8">
+    <div class="kpi-grid" id="t8-kpis"></div>
+    <div class="callout" style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+      <span>🔥 <strong>65</strong> active state-based conflicts <button class="cite" data-src="33">[33]</button></span>
+      <span>🕯️ <strong>244,600</strong> killed in organized violence in 2025 (~670/day) <button class="cite" data-src="33">[33]</button></span>
+      <span>💸 <strong>$21.8T/yr</strong> global economic cost of violence (10.5% of GDP) <button class="cite" data-src="34">[34]</button></span>
+    </div>
+
+    <div class="bento">
+      <div class="card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⏳ The Echoes of War — 4 Time Scales</div>
+            <div class="card-sub">War doesn't end when the ceasefire is signed. Switch time horizons to see how conflict shapes today's culture & struggles.</div>
+          </div>
+          <div class="pills" id="t8-scales">
+            <button class="pill active" data-scale="now">🔴 Right Now (2025–26)</button>
+            <button class="pill" data-scale="y5">🟠 Last 5 Years (2021–26)</button>
+            <button class="pill" data-scale="y20">🟡 Last 20 Years (2006–26)</button>
+            <button class="pill" data-scale="gen">🟣 Parents & Grandparents (1945–2005)</button>
+          </div>
+        </div>
+        <div class="bento" style="margin-bottom:0;">
+          <div class="col-5">
+            <div class="legend" id="t8-waffle-legend"></div>
+            <div class="waffle-grid" id="t8-waffle"></div>
+          </div>
+          <div class="col-7">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;" id="t8-scale-head"></div>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;" id="t8-scale-desc"></p>
+            <div class="mini-grid" id="t8-scale-cards"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🏛️ Who Rules Humanity? (<span class="term" data-term="vdem">V-Dem 2026</span>)</div>
+            <div class="card-sub">74% live in autocracies; 41% live in countries actively <span class="term" data-term="autocratizing">autocratizing</span> <button class="cite" data-src="32">[32]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t8-vdem"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🚨 Coups, Juntas & Uprisings Radar (2021–2026)</div>
+            <div class="card-sub">Recent <span class="term" data-term="junta">military juntas</span>, insurrections & constitutional crises <button class="cite" data-src="29">[29]</button><button class="cite" data-src="32">[32]</button></div>
+          </div>
+          <div class="pills" id="t8-radar-filter">
+            <button class="pill active" data-rf="all">All</button>
+            <button class="pill" data-rf="coup">Coups/Juntas</button>
+            <button class="pill" data-rf="uprising">Uprisings</button>
+            <button class="pill" data-rf="crisis">Constitutional</button>
+          </div>
+        </div>
+        <div class="mini-grid" id="t8-radar"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎒 Where Do 117.8M Displaced People Go?</div>
+            <div class="card-sub">Most flee inside their own borders (<span class="term" data-term="idp">IDPs</span>) — not to wealthy countries <button class="cite" data-src="31">[31]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t8-disp"></div>
+      </div>
+
+      <div class="card col-6">
+        <div class="card-head">
+          <div>
+            <div class="card-title">💳 War Wallet vs. Peace Wallet</div>
+            <div class="card-sub">Humanity spends <strong>59×</strong> more on militaries than peacebuilding <button class="cite" data-src="34">[34]</button></div>
+          </div>
+        </div>
+        <div class="bar-list" id="t8-wallet"></div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>⚖️ Reality Check:</strong> Global peacebuilding & peacekeeping combined ($49.2B) is roughly <strong>1.7%</strong> of direct military budgets ($2.9T nominal) — and just <strong>0.52%</strong> of military spending in PPP terms ($9.5T). <button class="cite" data-src="34">[34]</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 9: SCALE LAB ================= -->
+  <section class="tab-panel" id="t9">
+    <div class="bento">
+      <div class="card col-12 human-card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <div class="card-title" style="color:#FFFFFF;">🎲 Roll a Random Human on Earth</div>
+            <div class="card-sub" style="color:rgba(255,255,255,0.85);">Statistically weighted by real 2025–26 global probabilities across every tab</div>
+          </div>
+          <button class="icon-btn" id="roll-human" style="background:#FFFFFF;color:#0F172A;border:none;">🎲 Roll New Human</button>
+        </div>
+        <div class="human-traits" id="human-traits"></div>
+      </div>
+
+      <div class="card col-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎯 Compare Any Two Things (True Area Circles)</div>
+            <div class="card-sub">Pick a category and compare giant numbers against yardsticks you can picture</div>
+          </div>
+          <div class="pills" id="t9-cat">
+            <button class="pill active" data-cat="people">👥 People</button>
+            <button class="pill" data-cat="carbon">🏭 Carbon (Mt)</button>
+            <button class="pill" data-cat="money">💵 Money ($B)</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <select id="cmp-a" class="search-input" style="margin:0;"></select>
+          <select id="cmp-b" class="search-input" style="margin:0;"></select>
+        </div>
+        <div id="cmp-visual" style="text-align:center;"></div>
+      </div>
+
+      <div class="card col-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎮 Bet You Can't Guess!</div>
+            <div class="card-sub">4 quick reality-check questions — score 4/4 for confetti 🎉</div>
+          </div>
+          <span class="badge badge-violet" id="quiz-score">0 / 4</span>
+        </div>
+        <div id="quiz-box"></div>
+      </div>
+
+      <div class="card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⏱️ The 365-Day Carbon Clock & Mind-Bending Yardsticks</div>
+            <div class="card-sub">Visual intuition builders that turn abstract billions into things you can feel</div>
+          </div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-tile">
+            <h4>⏱️ 365-Day Carbon Clock</h4>
+            <p>If global fossil CO₂ (38,995 Mt) were 1 full year, all voluntary carbon credits retired (202 Mt) erase just <strong>1 day and 21 hours</strong> (Jan 1–2). <button class="cite" data-src="14">[14]</button><button class="cite" data-src="15">[15]</button></p>
+          </div>
+          <div class="mini-tile">
+            <h4>⏳ Million vs. Billion Seconds</h4>
+            <p><strong>1 million</strong> seconds = <strong>11.6 days</strong>. <strong>1 billion</strong> seconds = <strong>31.7 years</strong>. That's the gulf between 20M coders and 931M farmers.</p>
+          </div>
+          <div class="mini-tile">
+            <h4>✈️ Top 1% Flyers vs. Nations</h4>
+            <p>The ~82M super-flyers emit ~475 Mt CO₂/yr — matching all of <strong>Brazil (480 Mt)</strong> and <strong>3.7× Nigeria (130 Mt)</strong>. <button class="cite" data-src="12">[12]</button><button class="cite" data-src="15">[15]</button></p>
+          </div>
+          <div class="mini-tile">
+            <h4>🏟️ 2025 Conflict Deaths</h4>
+            <p>244,600 people killed in organized violence in 2025 equals <strong>3.1 packed 80,000-seat World Cup stadiums</strong> — ~670 lives every day. <button class="cite" data-src="33">[33]</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 10: SOURCES & EXPORT ================= -->
+  <section class="tab-panel" id="t10">
+    <div class="bento">
+      <div class="card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📚 34 Primary Sources & Methodology Ledger</div>
+            <div class="card-sub">Filter by tab or search any report — export all datasets to CSV for Excel or Antigravity</div>
+          </div>
+          <div class="pills">
+            <button class="icon-btn" id="copy-md">📋 Copy Markdown Citations</button>
+            <button class="icon-btn" id="dl-csv" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">⬇️ Download Full CSV</button>
+          </div>
+        </div>
+        <input type="text" id="src-search" class="search-input" placeholder="Search 34 sources (e.g., UN, IPCC, ILO, V-Dem, UNHCR, Stanford)...">
+        <div class="pills" id="src-filters" style="margin-bottom:14px;"></div>
+        <div id="src-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Citation Modal -->
+<div class="overlay" id="cite-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong id="cm-id" style="font-size:1.05rem;"></strong>
+      <button class="icon-btn" id="cm-close">✕</button>
+    </div>
+    <div id="cm-body"></div>
+  </div>
+</div>
+
+<!-- Glossary Slide-Over Drawer -->
+<div class="drawer-overlay" id="gloss-drawer">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:1.1rem;">📖 Plain-English Glossary (31)</strong>
+      <button class="icon-btn" id="gloss-close">✕</button>
+    </div>
+    <input type="text" id="gloss-search" class="search-input" placeholder="Search 31 terms (e.g., Scope 2, IDP, Junta, ISIC)...">
+    <div id="gloss-list"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const POP = 8.20;      // Billion (2025-26 baseline)
+  const POP_1950 = 2.53; // Billion
+  const ADULTS = 6.20;   // Billion (15+)
+  const WORKERS = 3.61;  // Billion (ILO 2025)
+  const GLOBAL_CO2 = 38995; // Mt
+
+  const state = {
+    unit: 'num', // 'num' | 'pct'
+    t1Mode: '3tier',
+    t2Cat: 'all',
+    t2Selected: 0,
+    t3Sort: 'without',
+    t5CMode: 'total',
+    t5CorpMode: 'all',
+    t5Scope: 'mkt',
+    t6Lens: 'sector',
+    t6IsicFilter: 'all',
+    t6EcoSort: 'serv',
+    t7Lens: 'net',
+    t7Tier: 'low',
+    t8Scale: 'now',
+    t8Radar: 'all',
+    t9Cat: 'people',
+    srcFilter: 'all',
+    quizIdx: 0,
+    quizScore: 0,
+    quizAnswered: false
+  };
+
+  /* ========== SVG PICTORIAL ICONS ========== */
+  const ICONS = {
+    human: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><circle cx="12" cy="5.5" r="3.3"/><path d="M7.5 11.2c0-1.4 1.1-2.2 2.5-2.2h4c1.4 0 2.5.8 2.5 2.2v4.8h-1.8v6h-2.1v-5h-1.2v5H9.3v-6H7.5v-4.8z"/></svg>`,
+    passport: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="10.5" r="3.4" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M8.6 10.5h6.8M12 7.1v6.8" stroke="#fff" stroke-width="1.1"/><rect x="8" y="16.3" width="8" height="1.5" rx="0.7" fill="#fff"/></svg>`,
+    plane: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M21 15.5v-2l-7.5-4.5V3.5c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5V9L3 13.5v2l7.5-2.3v5.1L8.5 20v1.5L12 20.5l3.5 1V20l-2-1.7v-5.1L21 15.5z"/></svg>`,
+    chip: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><rect x="6" y="6" width="12" height="12" rx="2.2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#fff" opacity="0.85"/></svg>`,
+    shield: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><path d="M12 2.5L4.5 5.8v5.7c0 4.9 3.2 9.4 7.5 10.8 4.3-1.4 7.5-5.9 7.5-10.8V5.8L12 2.5z"/></svg>`
+  };
+
+  /* ========== FORMATTING HELPERS ========== */
+  const fmtPop = (b, base = POP, decimalsPct = 1) => {
+    if (state.unit === 'pct') return `${((b / base) * 100).toFixed(decimalsPct)}%`;
+    if (b >= 1) return `${b.toFixed(2)}B`;
+    return `${Math.round(b * 1000).toLocaleString()}M`;
+  };
+  const fmtMillions = (m, baseM = POP * 1000, decimalsPct = 1) => {
+    if (state.unit === 'pct') return `${((m / baseM) * 100).toFixed(decimalsPct)}%`;
+    if (m >= 1000) return `${(m / 1000).toFixed(2)}B`;
+    return `${m >= 10 ? Math.round(m).toLocaleString() : m.toFixed(1)}M`;
+  };
+  const fmtCo2 = (mt) => {
+    if (state.unit === 'pct') {
+      const p = (mt / GLOBAL_CO2) * 100;
+      return p < 0.1 ? `${p.toFixed(3)}%` : `${p.toFixed(1)}%`;
+    }
+    return mt >= 100 ? `${Math.round(mt).toLocaleString()} Mt` : `${mt.toFixed(1)} Mt`;
+  };
+  const fmtMoney = (b, baseB = 2900) => {
+    if (state.unit === 'pct') return `${((b / baseB) * 100).toFixed(1)}%`;
+    return b >= 1000 ? `$${(b / 1000).toFixed(2)}T` : `$${b.toFixed(1)}B`;
+  };
+  const renderWaffle = (elId, segments, iconType = 'human', pulseFirst = false) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    let cells = [];
+    segments.forEach(s => {
+      for (let i = 0; i < s.count; i++) cells.push(s.color);
+    });
+    while (cells.length < 100) cells.push(segments[segments.length - 1].color);
+    cells = cells.slice(0, 100);
+    el.innerHTML = cells.map((col, idx) =>
+      `<div class="waffle-cell ${pulseFirst && idx === 0 ? 'pulse' : ''}">${ICONS[iconType](col)}</div>`
+    ).join('');
+  };
+
+  /* ========== DATASETS ========== */
+  const T1_3TIER = [
+    { name: 'Cities (High-Density)', pct: 44.8, b: 3.67, p1950: 20.0, b1950: 0.51, color: '#0D9488', cnt: 45 },
+    { name: 'Towns & Suburbs', pct: 35.6, b: 2.92, p1950: 40.0, b1950: 1.01, color: '#D97706', cnt: 36 },
+    { name: 'Rural Areas', pct: 19.6, b: 1.61, p1950: 40.0, b1950: 1.01, color: '#64748B', cnt: 19 }
+  ];
+  const T1_2TIER = [
+    { name: 'Urban (National Def.)', pct: 57.8, b: 4.74, color: '#0D9488', cnt: 58 },
+    { name: 'Rural (National Def.)', pct: 42.2, b: 3.46, color: '#64748B', cnt: 42 }
+  ];
+  const T1_REGIONS = [
+    { name: 'Melanesia', from: 30.7, to: 46.8, delta: '+16.1 pp', note: 'Biggest global jump' },
+    { name: 'Eastern Africa', from: 51.3, to: 66.3, delta: '+15.0 pp', note: 'Rapid town & city wave' },
+    { name: 'Western Asia', from: 78.5, to: 85.2, delta: '+6.7 pp', note: 'High urban concentration' },
+    { name: 'Southern Asia', from: 79.3, to: 85.7, delta: '+6.4 pp', note: 'Dense towns + megacities' }
+  ];
+
+  const T2_GAPS = [
+    { name: 'Climate Crisis Vulnerable', cat: 'Climate', color: '#E11D48', b: 3.45, base: POP, status: 'Official', src: '3',
+      note: '3.3–3.6B people live in contexts highly vulnerable to climate change (IPCC AR6). About 1.64B (20%) face direct high hazard risk from floods, droughts, heatwaves, or cyclones [4].' },
+    { name: 'Lack Safely Managed Sanitation', cat: 'Basic Needs', color: '#0284C7', b: 3.44, base: POP, status: 'Official', src: '5',
+      note: '42% of humanity lacks safely managed toilets/sanitation. People in Least Developed Countries are 2–3× more likely to lack access.' },
+    { name: 'Lack Safe Drinking Water', cat: 'Basic Needs', color: '#0284C7', b: 2.13, base: POP, status: 'Official', src: '5',
+      note: 'Roughly 1 in 4 people on Earth still lack safely managed drinking water available on premises.' },
+    { name: 'Moderate / Severe Food Insecurity', cat: 'Basic Needs', color: '#0284C7', b: 2.10, base: POP, status: 'Official', src: '27',
+      note: 'Over 2.1B people regularly run out of food or are forced to skip meals due to lack of money or resources (FAO SOFI 2026).' },
+    { name: 'No Clean Cooking Fuels', cat: 'Basic Needs', color: '#0284C7', b: 2.00, base: POP, status: 'Official', src: '28',
+      note: 'About 2B people still cook over open fires or polluting biomass/kerosene stoves, driving major indoor air pollution.' },
+    { name: 'Unbanked Adults (15+)', cat: 'Money & ID', color: '#7C3AED', b: 1.30, base: ADULTS, status: 'Official', src: '6',
+      note: '21% of global adults (out of 6.2B) have no bank or mobile-money account; 55% of the unbanked are women (Global Findex 2025).' },
+    { name: 'Extreme Poverty (<$3.00/day)', cat: 'Money & ID', color: '#7C3AED', b: 0.811, base: POP, status: 'Official', src: '7',
+      note: '811 million people (~1 in 10) live below the World Bank $3.00/day (2021 PPP) extreme poverty line.' },
+    { name: 'No Official Legal Proof of ID', cat: 'Money & ID', color: '#7C3AED', b: 0.80, base: POP, status: 'Official', src: '8',
+      note: '~800M people lack official legal ID (World Bank ID4D); over half are children without birth registration.' },
+    { name: 'No Access to Electricity', cat: 'Basic Needs', color: '#0284C7', b: 0.655, base: POP, status: 'Official', src: '5',
+      note: '655 million people (~8% of Earth) live without electricity, heavily concentrated in Sub-Saharan Africa.' }
+  ];
+
+  const T3_PASSPORTS = [
+    { c: '🇮🇳 India', popM: 1450, withPct: 8.7, note: '55 visa-free destinations; ~1.32B without' },
+    { c: '🇨🇳 China', popM: 1410, withPct: 11.3, note: '160M valid passports; ~1.25B without' },
+    { c: '🇯🇵 Japan', popM: 123, withPct: 18.5, note: '188 visa-free yet low passport holding' },
+    { c: '🇺🇸 United States', popM: 340, withPct: 50.5, note: '~190M passports/cards (~half hold books)' },
+    { c: '🇳🇱 Netherlands', popM: 18, withPct: 62.2, note: 'EU ID card covers Schengen travel' },
+    { c: '🇨🇦 Canada', popM: 41, withPct: 67.0, note: 'High international travel rate' },
+    { c: '🇨🇭 Switzerland', popM: 9, withPct: 78.0, note: 'High mobility & dual nationality' },
+    { c: '🇳🇴 Norway', popM: 5.6, withPct: 81.0, note: 'Among highest global ownership' },
+    { c: '🇬🇧 United Kingdom', popM: 69, withPct: 86.5, note: 'No national ID card → primary ID doc' }
+  ];
+
+  const T5_COUNTRIES = [
+    { name: '🇨🇳 China', mt: 12600, pc: 8.9 },
+    { name: '🇺🇸 United States', mt: 4850, pc: 14.3 },
+    { name: '🇮🇳 India', mt: 3150, pc: 2.2 },
+    { name: '🇪🇺 EU-27', mt: 2480, pc: 5.5 },
+    { name: '🇷🇺 Russia', mt: 1920, pc: 13.3 },
+    { name: '🇯🇵 Japan', mt: 990, pc: 8.0 },
+    { name: '🇧🇷 Brazil', mt: 480, pc: 2.3 },
+    { name: '🇳🇬 Nigeria', mt: 130, pc: 0.56 },
+    { name: '🇸🇬 Singapore', mt: 55, pc: 9.2 }
+  ];
+
+  const T5_CORPS = [
+    { name: 'Saudi Aramco', type: 'Fossil Major', mkt: 1720, loc: 1720, color: '#EA580C' },
+    { name: 'Coal India', type: 'Fossil Major', mkt: 1290, loc: 1290, color: '#EA580C' },
+    { name: 'Gazprom', type: 'Fossil Major', mkt: 1060, loc: 1060, color: '#EA580C' },
+    { name: 'CHN Energy', type: 'Fossil Major', mkt: 880, loc: 880, color: '#EA580C' },
+    { name: 'ExxonMobil', type: 'Fossil Major', mkt: 760, loc: 760, color: '#EA580C' },
+    { name: 'Amazon', type: 'Big Tech', mkt: 68.8, loc: 76.2, color: '#6366F1' },
+    { name: 'Microsoft', type: 'Big Tech', mkt: 15.3, loc: 22.8, color: '#6366F1' },
+    { name: 'Google', type: 'Big Tech', mkt: 14.3, loc: 19.6, color: '#6366F1' },
+    { name: 'Meta', type: 'Big Tech', mkt: 11.5, loc: 17.4, color: '#6366F1' }
+  ];
+
+  const T6_ISIC = [
+    { code: 'A', name: 'Agriculture, Forestry & Fishing', sec: 'Agriculture', pct: 25.8, ex: 'Farmers, fishers, livestock herders' },
+    { code: 'G', name: 'Wholesale & Retail Trade', sec: 'Services', pct: 14.6, ex: 'Shopkeepers, market vendors, e-commerce' },
+    { code: 'C', name: 'Manufacturing', sec: 'Industry', pct: 13.8, ex: 'Factory workers, electronics, textiles' },
+    { code: 'F', name: 'Construction', sec: 'Industry', pct: 7.8, ex: 'Builders, electricians, civil engineers' },
+    { code: 'HJ', name: 'Transport, Storage & Tech/Comms', sec: 'Services', pct: 6.4, ex: 'Drivers, pilots, logistics, telecom & IT' },
+    { code: 'LMN', name: 'Business, Real Estate & Admin', sec: 'Services', pct: 5.8, ex: 'Lawyers, accountants, cleaners, security' },
+    { code: 'RSTU', name: 'Other Services (Personal, Arts, Domestic)', sec: 'Services', pct: 5.6, ex: 'Domestic helpers, hairdressers, artists' },
+    { code: 'I', name: 'Hotels, Cafes & Food Services', sec: 'Services', pct: 4.7, ex: 'Chefs, baristas, servers, hotel staff' },
+    { code: 'P', name: 'Education', sec: 'Services', pct: 4.6, ex: 'School teachers, professors, tutors' },
+    { code: 'Q', name: 'Health & Social Work', sec: 'Services', pct: 3.9, ex: 'Nurses, doctors, care workers' },
+    { code: 'O', name: 'Public Admin & Defence', sec: 'Services', pct: 3.8, ex: 'Civil servants, police, military' },
+    { code: 'K', name: 'Finance & Insurance', sec: 'Services', pct: 1.5, ex: 'Bankers, insurers, fintech staff' },
+    { code: 'DE', name: 'Utilities (Power, Water, Waste)', sec: 'Industry', pct: 0.9, ex: 'Grid operators, water & recycling crews' },
+    { code: 'B', name: 'Mining & Quarrying', sec: 'Industry', pct: 0.8, ex: 'Coal, metal, lithium & oil extractors' }
+  ];
+
+  const T6_ECOS = [
+    { c: '🇸🇬 Singapore', serv: 84, ind: 15, agri: 1 },
+    { c: '🇬🇧 United Kingdom', serv: 81, ind: 18, agri: 1 },
+    { c: '🇺🇸 United States', serv: 79, ind: 20, agri: 1 },
+    { c: '🇯🇵 Japan', serv: 73, ind: 24, agri: 3 },
+    { c: '🇩🇪 Germany', serv: 72, ind: 27, agri: 1 },
+    { c: '🇧🇷 Brazil', serv: 71, ind: 20, agri: 9 },
+    { c: '🇲🇽 Mexico', serv: 62, ind: 26, agri: 12 },
+    { c: '🇨🇳 China', serv: 49, ind: 29, agri: 22 },
+    { c: '🇮🇩 Indonesia', serv: 49, ind: 23, agri: 28 },
+    { c: '🇻🇳 Vietnam', serv: 40, ind: 33, agri: 27 },
+    { c: '🇳🇬 Nigeria', serv: 52, ind: 13, agri: 35 },
+    { c: '🇮🇳 India', serv: 31, ind: 25, agri: 44 }
+  ];
+
+  const T6_CAREERS = [
+    { name: '🍎 Teachers (All Levels)', m: 107, color: '#0284C7', src: '20' },
+    { name: '🏠 Domestic Workers', m: 80, color: '#EC4899', src: '19' },
+    { name: '🩺 Health & Care Workers', m: 70, color: '#0D9488', src: '20' },
+    { name: '💻 Software Developers (Broad–Core)', m: 36.5, lowM: 20.8, color: '#6366F1', src: '21' },
+    { name: '☀️ Clean Energy Workers', m: 16.2, color: '#059669', src: '19' }
+  ];
+
+  const T7_SIM = {
+    low: {
+      title: 'Low-Income Economy', dataCost: '~50% of post-food income', skills: '18% basic digital skills',
+      chatgpt: '1× baseline usage', compute: '<0.1% of world data centers', lang: 'Low local-language AI accuracy'
+    },
+    lmid: {
+      title: 'Lower-Middle Income', dataCost: '~8–12% of monthly income', skills: '42% basic digital skills',
+      chatgpt: '~6× vs. low-income', compute: '~4% of world data centers', lang: 'Patchy regional language support'
+    },
+    umid: {
+      title: 'Upper-Middle Income', dataCost: '~2–3% of monthly income', skills: '65% basic digital skills',
+      chatgpt: '~18× vs. low-income', compute: '~18% of world data centers', lang: 'Strong major languages (CN/ES/PT)'
+    },
+    high: {
+      title: 'High-Income Economy', dataCost: '<1% of monthly income', skills: '84% basic digital skills',
+      chatgpt: '~50× vs. low-income', compute: '~78% of world data centers', lang: '90%+ frontier LLM optimization'
+    }
+  };
+
+  const T8_SCALES = {
+    now: {
+      badge: 'Official Data', badgeCls: 'badge-official', pct: 16.7, b: 1.37, color: '#E11D48', cnt: 17, src: '29',
+      title: 'Right Now (2025–2026): Active Conflict Zones',
+      desc: '1 in 6 humans (ACLED) are directly exposed to armed conflict right now — including 589M children living within 50km of active fighting.',
+      cards: [
+        { h: '🔥 Major Hotspots', p: 'Ukraine–Russia, Sudan, Gaza/Lebanon, Myanmar, DRC, Sahel, Yemen, Haiti.' },
+        { h: '🏫 Daily Reality', p: 'Bombed power grids, closed schools, food blockades, and hyperinflation.' },
+        { h: '🧠 Cultural Effect', p: 'Survival mode, youth emigration, and deep mistrust of foreign powers.' }
+      ]
+    },
+    y5: {
+      badge: 'Synthesis Estimate', badgeCls: 'badge-est', pct: 30.0, b: 2.46, color: '#EA580C', cnt: 30, src: '29',
+      title: 'Last 5 Years (2021–2026): Wars, Coups & Upheavals',
+      desc: 'Roughly 3 in 10 humans live in a nation that experienced major war, a military coup, or violent regime upheaval in the past 5 years.',
+      cards: [
+        { h: '🪖 Coup Belt & Uprisings', p: 'Adds Ethiopia (Tigray), Afghanistan, Bangladesh (2024), Syria (2024), Mali/Burkina/Niger, Madagascar.' },
+        { h: '📉 Economic Scars', p: 'Lost investment, broken supply chains, and youth joblessness that outlast fighting.' },
+        { h: '📱 Gen-Z Politics', p: 'Social-media-driven anti-junta & anti-corruption protests reshaping national identity.' }
+      ]
+    },
+    y20: {
+      badge: 'Synthesis Estimate', badgeCls: 'badge-est', pct: 50.0, b: 4.10, color: '#D97706', cnt: 50, src: '33',
+      title: 'Last 20 Years (2006–2026): Within a Teenager\'s Lifetime',
+      desc: 'Roughly half of humanity lives in a country that experienced civil war, insurgency, coup, or violent uprising since 2006.',
+      cards: [
+        { h: '🌍 Wider Footprint', p: 'Adds Iraq, Libya, Arab Spring nations, Sri Lanka civil war, Thai coups, Turkey 2016 attempt, Venezuela crisis.' },
+        { h: '🏗️ Institutional Trauma', p: 'Weak courts, politicized armies, and polarized media long after guns fall quiet.' },
+        { h: '🛂 Migration Waves', p: 'Multi-million diasporas sending remittances home while reshaping host cities.' }
+      ]
+    },
+    gen: {
+      badge: 'Synthesis Estimate', badgeCls: 'badge-est', pct: 88.0, b: 7.22, color: '#7C3AED', cnt: 88, src: '33',
+      title: 'Parents & Grandparents (1945–2005): Living Memory',
+      desc: 'Only ~12% of humanity lives in nations with unbroken domestic peace & civilian rule since 1945. For ~88%, war, partition, or dictatorship lives in family memory.',
+      cards: [
+        { h: '📜 Historical Echoes', p: 'WWII aftermath, Partition of India/Pakistan, Chinese Civil War, Korean & Vietnam Wars, Latin American juntas, Apartheid, Balkans.' },
+        { h: '🧱 Culture & Savings', p: 'Explains fierce focus on education, saving cash/gold, land ownership, and skepticism of authority.' },
+        { h: '🕊️ The Lucky ~12%', p: 'Unbroken domestic peace & civilian rule since 1945 (e.g., Canada, Australia, NZ, Switzerland, Sweden, Costa Rica).' }
+      ]
+    }
+  };
+
+  const T8_RADAR = [
+    { name: '🇸🇩 Sudan Civil War', type: 'coup', tag: 'Military Clash', desc: '2021 coup → 2023–26 SAF vs. RSF war; world\'s largest displacement crisis (12M+).' },
+    { name: '🇲🇲 Myanmar Junta', type: 'coup', tag: 'Military Rule', desc: '2021 military coup sparked nationwide resistance & multi-front civil war.' },
+    { name: '🌍 Sahel Coup Belt', type: 'coup', tag: 'Military Juntas', desc: 'Mali, Burkina Faso, Niger, Guinea, Chad & Gabon experienced coups (2020–25).' },
+    { name: '🇧🇩 Bangladesh (2024)', type: 'uprising', tag: 'Student Uprising', desc: 'Gen-Z student movement ousted long-time PM, triggering interim reform government.' },
+    { name: '🇸🇾 Syria (Dec 2024)', type: 'uprising', tag: 'Regime Collapse', desc: 'Fall of 54-year Assad dynasty after 13 years of devastating civil war.' },
+    { name: '🇰🇷 South Korea (Dec 2024)', type: 'crisis', tag: 'Martial Law Crisis', desc: 'Brief martial law declaration overturned in hours by parliament & citizens.' },
+    { name: '🇭🇹 Haiti Gang Collapse', type: 'crisis', tag: 'State Fragility', desc: 'Armed coalitions control most of Port-au-Prince amid stalled elections.' },
+    { name: '🇲🇬 Madagascar / Guinea-Bissau', type: 'coup', tag: 'Recent Turmoil', desc: '2025–26 military interventions and contested transitions in Africa.' }
+  ];
+
+  const T9_ITEMS = {
+    people: [
+      { id: 'earth', name: '🌍 All Humans on Earth', val: 8200 },
+      { id: 'nopass', name: '🛂 No Valid Passport', val: 6720 },
+      { id: 'neverfly', name: '✈️ Never Flown in Life', val: 6560 },
+      { id: 'autoc', name: '🏛️ Live Under Autocracy', val: 6070 },
+      { id: 'work', name: '💼 Global Workforce', val: 3610 },
+      { id: 'clim', name: '🌡️ Climate Vulnerable', val: 3450 },
+      { id: 'offline', name: '📵 Completely Offline', val: 2000 },
+      { id: 'conflict', name: '🕊️ Exposed to War Right Now', val: 1370 },
+      { id: 'farmers', name: '🌾 Global Farmers', val: 931 },
+      { id: 'usa', name: '🇺🇸 USA Population (Yardstick)', val: 340 },
+      { id: 'disp', name: '🎒 Forcibly Displaced', val: 117.8 },
+      { id: 'top1fly', name: '✈️ Top 1% Super-Flyers', val: 82 },
+      { id: 'coders', name: '💻 Software Developers (Broad)', val: 36.5 },
+      { id: 'sg', name: '🇸🇬 Singapore Population (Yardstick)', val: 6.0 },
+      { id: 'stadium', name: '🏟️ Packed World Cup Stadium (0.08M)', val: 0.08 }
+    ],
+    carbon: [
+      { id: 'world', name: '🌍 Global Fossil CO₂', val: 38995 },
+      { id: 'cn', name: '🇨🇳 China CO₂', val: 12600 },
+      { id: 'us', name: '🇺🇸 United States CO₂', val: 4850 },
+      { id: 'aramco', name: '🛢️ Saudi Aramco Alone', val: 1720 },
+      { id: 'avi', name: '✈️ All Commercial Aviation', val: 950 },
+      { id: 'brazil', name: '🇧🇷 All of Brazil', val: 480 },
+      { id: 'top1co2', name: '🔥 Top 1% Super-Flyers CO₂', val: 475 },
+      { id: 'credits', name: '🌲 All Voluntary Carbon Credits', val: 202 },
+      { id: 'nigeria', name: '🇳🇬 All of Nigeria', val: 130 },
+      { id: 'amzn', name: '📦 Amazon Total CO₂', val: 68.8 },
+      { id: 'sgco2', name: '🇸🇬 All of Singapore', val: 55 },
+      { id: 'msft', name: '💻 Microsoft (Market-Based)', val: 15.3 },
+      { id: 'cars', name: '🚗 1 Million Gas Cars / Year', val: 4.6 }
+    ],
+    money: [
+      { id: 'viol', name: '💔 Global Economic Cost of Violence', val: 21810 },
+      { id: 'milppp', name: '🪖 Global Military Spend (PPP)', val: 9500 },
+      { id: 'milnom', name: '🪖 Global Military Spend (Nominal)', val: 2900 },
+      { id: 'aiall', name: '🤖 Global Private AI Investment (2025)', val: 581.7 },
+      { id: 'aius', name: '🇺🇸 US Private AI Investment (2025)', val: 285.9 },
+      { id: 'peace', name: '🕊️ Global Peacebuilding & Peacekeeping', val: 49.2 },
+      { id: 'aicn', name: '🇨🇳 China Private AI Investment (2025)', val: 12.4 }
+    ]
+  };
+
+  const QUIZ = [
+    { q: 'What share of people on Earth have NEVER been on an airplane?', opts: ['About 35%', 'About 55%', 'About 80%'], ans: 2, exp: 'Around 80% (~6.56B humans) have never flown even once — and the Top 1% frequent flyers emit 50% of commercial flight CO₂!' },
+    { q: 'If global fossil CO₂ were 1 full year (365 days), how much do ALL voluntary carbon credits erase?', opts: ['About 3 months', 'About 3 weeks', '1 day and 21 hours'], ans: 2, exp: 'All 202 Mt of retired voluntary carbon credits equal just 0.52% of Earth\'s 38,995 Mt fossil CO₂ — less than 2 days of emissions.' },
+    { q: 'How many farmers exist worldwide for every 1 core software developer (~21M)?', opts: ['About 3 farmers', 'About 12 farmers', 'About 45 farmers'], ans: 2, exp: 'With 931M agricultural workers and ~20.8M core devs (36.5M broad), farmers outnumber coders by 25× to 45×!' },
+    { q: 'For every $1 humanity spends on peacebuilding & peacekeeping, how much goes to direct military budgets?', opts: ['About $5', 'About $18', 'About $59'], ans: 2, exp: 'Direct nominal military spending ($2.9T) is 59× larger than global peacebuilding & peacekeeping ($49.2B)!' }
+  ];
+
+  const GLOSSARY = [
+    ['degurba', 'UN Degree of Urbanisation (3-Tier)', 'A harmonized global standard that classifies every square kilometer on Earth into Cities (≥50k & dense), Towns/Suburbs (≥5k & semi-dense), or Rural — fixing inconsistent national rules.'],
+    ['natdef', 'National Urban Definition (2-Tier)', 'Each country\'s own legal definition of "urban" vs. "rural." A town of 10,000 might count as urban in Sweden but rural in India.'],
+    ['ppp', 'PPP (Purchasing Power Parity)', 'Adjusts dollars for local cost of living so $3.00/day buys the same basket of basic food and shelter in every country.'],
+    ['id4d', 'Legal Proof of ID', 'A government-recognized document like a birth certificate, national ID card, or passport required to open bank accounts, vote, or access healthcare.'],
+    ['henley', 'Visa-Free Passport Strength', 'How many countries a passport holder can enter without applying for a visa in advance. Owning a strong passport doesn\'t guarantee most citizens actually hold one!'],
+    ['superflyer', 'Top 1% Super-Flyers', 'The wealthiest ~82 million travelers who fly frequently (often business/first class or private), generating ~50% of all commercial aviation CO₂.'],
+    ['percapita', 'Per Capita (Per Person)', 'Total national figure divided by total population. China emits the most total CO₂, but the average American emits ~1.6× more per person.'],
+    ['carboncredit', 'Voluntary Carbon Credit', 'A tradable certificate representing 1 tonne of CO₂ supposedly avoided or removed elsewhere (e.g., protecting a forest). Quality varies widely.'],
+    ['art6', 'Paris Agreement Article 6.2', 'UN rules letting countries buy verified emission reductions ("ITMOs") directly from other countries to help meet national climate pledges.'],
+    ['carbonmajors', 'Carbon Majors', 'The world\'s largest fossil-fuel & cement producers (like Saudi Aramco, Coal India, ExxonMobil) whose extracted fuels drive the majority of historical CO₂.'],
+    ['scope2', 'Market-Based vs. Location-Based Scope 2', 'Location-based measures actual CO₂ from the local power grid a data center plugs into; Market-based lets companies subtract emissions using renewable energy certificates (RECs).'],
+    ['rec', 'REC (Renewable Energy Certificate)', 'A contract proving clean electricity was generated somewhere on the grid — even if the company\'s own server farm still ran on local coal/gas power at night.'],
+    ['isic', 'ISIC Rev. 4 (14 Job Sub-Sectors)', 'The UN\'s International Standard Industrial Classification grouping every job on Earth into 14 comparable economic activities, from farming to finance.'],
+    ['informal', 'Informal Employment', 'Jobs without formal contracts, paid sick leave, or social security (e.g., street vendors, day laborers, smallholder farmers). Makes up 58.2% of Earth\'s workers!'],
+    ['jobsgap', 'ILO Jobs Gap', 'Everyone who wants a job and isn\'t employed — broader than official "unemployment" because it includes discouraged workers and caregivers unable to actively search.'],
+    ['neet', 'Youth NEET', 'Young people (ages 15–24) Not in Employment, Education, or Training (~260 million worldwide).'],
+    ['isco', 'ISCO-08 Skill Tiers', 'UN occupation groups sorted by education/training level: High-skill (managers/professionals), Medium-skill (trades/sales/clerks), and Elementary/Agricultural.'],
+    ['globalnorth', 'Global North vs. Global South', 'Shorthand for wealthier, industrialized nations (North America, Europe, Japan, Australia, Singapore) vs. developing economies across Africa, Latin America, and much of Asia.'],
+    ['diffusion', 'Working-Age AI Diffusion', 'Share of working-age adults actively using generative AI tools (like ChatGPT, Gemini, or Copilot) in a given country.'],
+    ['compute', 'AI Compute & Data Centers', 'Specialized GPU chips and huge server warehouses needed to train and run frontier AI models — overwhelmingly concentrated in rich nations.'],
+    ['llm', 'LLM (Large Language Model)', 'AI systems trained on massive text collections to understand and generate human language, code, and reasoning.'],
+    ['tokens', 'AI Language Token Gap', 'Non-English scripts often split into 2×–4× more "tokens" in AI models, making AI slower, pricier, and less accurate for billions of speakers.'],
+    ['acled', 'Conflict Exposure (ACLED)', 'Share of people living close enough to active battles, airstrikes, or political violence to face direct safety and livelihood risks.'],
+    ['idp', 'IDP (Internally Displaced Person)', 'Someone forced to flee war or violence who stays inside their own country\'s borders — unlike refugees, they don\'t cross an international border.'],
+    ['refugee', 'Refugee vs. Asylum Seeker', 'A refugee has crossed a border and been legally recognized as fleeing war/persecution; an asylum seeker is waiting for that legal decision.'],
+    ['vdem', 'V-Dem Democracy Index', 'Varieties of Democracy — the leading academic tracker classifying countries into Liberal Democracy, Electoral Democracy, Electoral Autocracy, or Closed Autocracy.'],
+    ['autocratizing', 'Autocratizing Country', 'A nation experiencing measurable democratic backsliding — weakening press freedom, courts, or fair elections — even if it still holds votes.'],
+    ['junta', 'Military Junta / Coup', 'When armed forces seize government power unconstitutionally and rule directly (or via military-backed transitional councils).'],
+    ['stateconflict', 'State-Based Armed Conflict (UCDP)', 'Organized fighting involving at least one national government resulting in 25+ battle-related deaths in a calendar year.'],
+    ['onesided', 'One-Sided Violence', 'Deliberate lethal attacks by governments or armed groups directly targeting unarmed civilians.'],
+    ['peacebuilding', 'Peacebuilding & Peacekeeping', 'UN peacekeeping missions, diplomacy, mediation, and post-war reconstruction — funded at less than 2% of global military budgets.']
+  ];
+
+  const SOURCES = [
+    [1,'UN DESA — World Urbanization Prospects 2025','Settlement','Official','https://population.un.org/wup/','Harmonized 3-tier Degree of Urbanisation (Cities 44.8%, Towns/Suburbs 35.6%, Rural 19.6%) & regional shifts.'],
+    [2,'Our World in Data — Urbanization (2025)','Settlement','Official','https://ourworldindata.org/urbanization','Historical 1950 baseline (2.53B pop) & national 2-tier urban/rural comparison.'],
+    [3,'IPCC AR6 Synthesis Report','Life Gaps','Official','https://www.ipcc.ch/ar6-syr/','3.3–3.6B people live in contexts highly vulnerable to climate change; 15× higher hazard mortality.'],
+    [4,'World Bank — High Climate Hazard Risk (WPS11380, 2026)','Life Gaps','Official','https://openknowledge.worldbank.org/','1.64B (~20%) globally at combined high household vulnerability + severe climate hazard risk.'],
+    [5,'UN SDG Report 2026 & WHO/UNICEF JMP (2025)','Life Gaps','Official','https://unstats.un.org/sdgs/report/2026/','Safely managed sanitation (3.44B lacking), drinking water (2.13B lacking), electricity (655M lacking).'],
+    [6,'World Bank — Global Findex 2025','Life Gaps','Official','https://www.worldbank.org/en/publication/globalfindex','1.30B unbanked adults (21% of 6.2B adults 15+); 55% women.'],
+    [7,'World Bank — Poverty & Inequality Update (2026)','Life Gaps','Official','https://pip.worldbank.org/','811M people living below the $3.00/day (2021 PPP) extreme poverty line.'],
+    [8,'World Bank — ID4D Global Dataset','Life Gaps','Official','https://id4d.worldbank.org/','~800M people lack official legal proof of identity; over half are unregistered children.'],
+    [9,'National Immigration & Passport Registries Synthesis (2025–26)','Passports','Estimate','https://travel.state.gov/content/travel/en/about-us/reports-and-statistics.html','US State Dept FY26 (~50.5%), China NIA (160M / 11.3%), India MEA (~8.7%) → ~82% global non-ownership estimate.'],
+    [10,'Japan MOFA & UK ONS Census Passport Benchmarks','Passports','Official','https://www.mofa.go.jp/','Japan ~18.5% valid passport holding despite top visa-free score; UK ~86.5% holding rate.'],
+    [11,'Henley Passport Index (2026)','Passports','Official','https://www.henleyglobal.com/passport-index','Visa-free destination rankings illustrating the mobility gap.'],
+    [12,'Gössling & Humpe (Global Environmental Change) — Aviation Inequality','Flying','Official','https://www.sciencedirect.com/science/article/pii/S0959378020307779','~80% never flown, ~11% fly annually, ~4% international, Top 1% cause ~50% of commercial aviation CO₂.'],
+    [13,'IEA & ICCT — Commercial Aviation CO₂ Tracker (2025–26)','Flying','Official','https://www.iea.org/energy-system/transport/aviation','Global commercial aviation CO₂ (~950 Mt/yr) and per-passenger flight emission factors.'],
+    [14,'Ecosystem Marketplace & AlliedOffsets — Voluntary Carbon Market (2025–26)','Carbon','Official','https://www.ecosystemmarketplace.com/','~202 Mt voluntary carbon credits retired annually (0.52% of fossil CO₂); airlines offset ~0.62%; Article 6.2 sovereign deals.'],
+    [15,'Global Carbon Project — Global Carbon Budget (2025–26)','Carbon','Official','https://globalcarbonbudget.org/','38,995 Mt global fossil CO₂ and country total & per-capita emissions.'],
+    [16,'InfluenceMap — Carbon Majors Database (2025–26)','Carbon','Official','https://carbonmajors.org/','Entity-level fossil emissions for Saudi Aramco, Coal India, Gazprom, CHN Energy, ExxonMobil.'],
+    [17,'Big Tech Environmental Reports (Amazon, Microsoft, Google, Meta 2025–26)','Carbon','Official','https://sustainability.google/','Market-based vs. location-based Scope 2 emissions and durable carbon removal contracts.'],
+    [18,'ILO — ILOSTAT Modelled Estimates (Nov 2026) & DataHub','Jobs','Official','https://ilostat.ilo.org/','3.61B employed worldwide; 1991–2025 Farming Paradox; all 14 ISIC Rev. 4 sub-sectors & country sector shares.'],
+    [19,'ILO — World Employment and Social Outlook (2025–26)','Jobs','Official','https://www.ilo.org/research-and-publications','58.2% informal workers (2.1B), 408M jobs gap, ~300M working poor, 260M NEET, 80M domestic & 16.2M renewable energy workers.'],
+    [20,'UNESCO (Teachers) & WHO (Health Workforce) 2026','Jobs','Official','https://www.unesco.org/en/teachers','107M teachers worldwide and ~70M global health & care workers.'],
+    [21,'JetBrains Developer Ecosystem & SlashData State of Developer Nation','Jobs','Estimate','https://www.jetbrains.com/lp/devecosystem/','20.8M core professional developers (JetBrains) to 36.5M broad active developers (SlashData).'],
+    [22,'ITU — Facts and Figures 2026','AI & Tech','Official','https://www.itu.int/itu-d/reports/statistics/','6.3B online (76%) vs. 2.0B offline (24%); 19pp urban-rural gap; 5pp gender gap; digital skills & affordability.'],
+    [23,'GSMA — State of Mobile Internet Connectivity (2025–26)','AI & Tech','Official','https://www.gsma.com/r/somic/','4.8B mobile internet users vs. 3.4B (~41%) not using mobile internet on their own device.'],
+    [24,'Microsoft AI Economy Institute — Global AI Diffusion Report (Q2 2026)','AI & Tech','Official','https://www.microsoft.com/en-us/research/','Working-age AI diffusion: UAE 73.3%, Singapore 64.3%, US 33.0%, Global North 28.8% vs. Global South 16.2%; 69%/31% traffic split.'],
+    [25,'World Bank & UNCTAD — Digital Progress & AI Compute Divide (2025–26)','AI & Tech','Official','https://unctad.org/','<0.1% low-income data center share, 20,000× server gap, ~50× ChatGPT usage ratio, English token bias.'],
+    [26,'Stanford HAI — AI Index Report 2026','AI & Tech','Official','https://hai.stanford.edu/ai-index','2025 global private AI investment ($581.7B): US $285.9B (49.1%) vs. China $12.4B (2.1%).'],
+    [27,'FAO — State of Food Security and Nutrition in the World (SOFI 2026)','Life Gaps','Official','https://www.fao.org/publications/sofi/','~2.10B people globally experiencing moderate or severe food insecurity.'],
+    [28,'WHO / IEA — Tracking SDG 7: Clean Cooking Report (2026)','Life Gaps','Official','https://trackingsdg7.esmap.org/','~2.00B people globally still lacking access to clean cooking fuels and technologies.'],
+    [29,'ACLED — Conflict Index & Exposure Report (2025–26)','War & Politics','Official','https://acleddata.com/','1 in 6 humans (~1.37B) directly exposed to armed conflict; active coups & political violence tracking.'],
+    [30,'PRIO — Children Affected by Armed Conflict (2025–26)','War & Politics','Official','https://www.prio.org/','589M children (23.4% of all children globally) living within 50km of active armed conflict.'],
+    [31,'UNHCR — Global Trends: Forced Displacement (2026)','War & Politics','Official','https://www.unhcr.org/global-trends','117.8M forcibly displaced people (1 in 70 humans): 68.7M IDPs, 41.6M refugees, 9.0M asylum seekers.'],
+    [32,'V-Dem Institute — Democracy Report 2026','War & Politics','Official','https://www.v-dem.net/','74% in autocracies (28% Closed, 46% Electoral), 26% in democracies (19% Electoral, 7% Liberal); 41% in 44 autocratizing nations.'],
+    [33,'Uppsala Conflict Data Program (UCDP) — Organized Violence 2026','War & Politics','Official','https://ucdp.uu.se/','65 active state-based armed conflicts; 244,600 killed in 2025 (~94.7K Ukraine, ~76.5K one-sided civilian violence).'],
+    [34,'Institute for Economics & Peace — Global Peace Index 2026','War & Politics','Official','https://www.visionofhumanity.org/','$21.81T/yr economic impact of violence (10.5% GDP); $2.9T nominal ($9.5T PPP) military spend vs. $49.2B peacebuilding.']
+  ];
+
+  /* ========== RENDER FUNCTIONS ========== */
+  function renderTab1() {
+    const is3 = state.t1Mode === '3tier';
+    const data = is3 ? T1_3TIER : T1_2TIER;
+    document.getElementById('t1-kpis').innerHTML = [
+      { l: 'Cities (High-Density)', v: fmtPop(3.67), s: '≥50K pop & dense', c: '#0D9488' },
+      { l: 'Towns & Suburbs', v: fmtPop(2.92), s: 'Semi-dense clusters', c: '#D97706' },
+      { l: 'Rural Areas (UN 3-Tier)', v: fmtPop(1.61), s: 'Villages & farms', c: '#64748B' },
+      { l: 'Urban (National Def.)', v: fmtPop(4.74), s: 'Traditional 2-tier split', c: '#6366F1' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    document.getElementById('t1-legend').innerHTML = data.map(d =>
+      `<span class="legend-item"><span class="dot" style="background:${d.color}"></span>${d.name}: <span class="dyn-num">${fmtPop(d.b)}</span></span>`
+    ).join('');
+    renderWaffle('t1-waffle', data.map(d => ({ color: d.color, count: d.cnt })), 'human');
+    document.getElementById('t1-note').innerHTML = is3
+      ? '<strong>Why 3-Tier matters:</strong> Under UN satellite density grids, over <strong>80%</strong> of humans live in Cities or Towns/Suburbs — many places counted as "rural" nationally are actually dense towns.'
+      : '<strong>Traditional 2-Tier:</strong> Combines every nation\'s own legal definition, yielding <strong>57.8% Urban</strong> vs. <strong>42.2% Rural</strong>.';
+
+    document.getElementById('t1-shift').innerHTML = [
+      { yr: '1950 (2.53B humans)', segs: T1_3TIER.map(d => ({ w: d.p1950, c: d.color, lbl: `${d.name.split(' ')[0]} ${state.unit==='pct'?d.p1950.toFixed(0)+'%':d.b1950.toFixed(2)+'B'}` })) },
+      { yr: '2025 (8.20B humans)', segs: T1_3TIER.map(d => ({ w: d.pct, c: d.color, lbl: `${d.name.split(' ')[0]} ${fmtPop(d.b)}` })) }
+    ].map(row => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${row.yr}</span></div>
+        <div class="bar-track" style="height:16px;">${row.segs.map(s => `<div class="bar-fill-seg" style="width:${s.w}%;background:${s.c}"></div>`).join('')}</div>
+        <div class="bar-sub">${row.segs.map(s => s.lbl).join(' · ')}</div>
+      </div>`).join('');
+
+    document.getElementById('t1-regions').innerHTML = T1_REGIONS.map(r => `
+      <div class="mini-tile">
+        <h4>${r.name} <span class="badge badge-official">${r.delta}</span></h4>
+        <p>${r.from}% → <strong>${r.to}%</strong> urban+towns (${r.note})</p>
+      </div>`).join('');
+  }
+
+  function renderTab2() {
+    document.getElementById('t2-kpis').innerHTML = [
+      { l: 'Climate Vulnerable', v: fmtPop(3.45), s: 'IPCC AR6 [3]', c: '#E11D48' },
+      { l: 'No Safe Water', v: fmtPop(2.13), s: '~1 in 4 humans [5]', c: '#0284C7' },
+      { l: 'Food Insecure', v: fmtPop(2.10), s: 'FAO SOFI 2026 [27]', c: '#EA580C' },
+      { l: 'Extreme Poverty', v: fmtPop(0.811), s: '<$3/day PPP [7]', c: '#7C3AED' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    const cats = [
+      { id: 'all', lbl: 'All (9)', c: '#6366F1' },
+      { id: 'Climate', lbl: 'Climate', c: '#E11D48' },
+      { id: 'Basic Needs', lbl: 'Basic Needs', c: '#0284C7' },
+      { id: 'Money & ID', lbl: 'Money & ID', c: '#7C3AED' }
+    ];
+    document.getElementById('t2-filters').innerHTML = cats.map(c =>
+      `<span class="legend-item clickable ${state.t2Cat===c.id?'active':''}" data-cat="${c.id}"><span class="dot" style="background:${c.c}"></span>${c.lbl}</span>`
+    ).join('');
+
+    const filtered = T2_GAPS.map((g, i) => ({ ...g, idx: i })).filter(g => state.t2Cat === 'all' || g.cat === state.t2Cat);
+    if (!filtered.some(g => g.idx === state.t2Selected)) state.t2Selected = filtered[0].idx;
+
+    document.getElementById('t2-bars').innerHTML = filtered.map(g => {
+      const pct = (g.b / g.base) * 100;
+      return `<div class="bar-row clickable ${state.t2Selected===g.idx?'selected':''}" data-idx="${g.idx}">
+        <div class="bar-meta">
+          <span class="bar-name">${g.name} <span class="badge badge-official">${g.cat}</span> <button class="cite" data-src="${g.src}">[${g.src}]</button></span>
+          <span class="bar-val" style="color:${g.color}">${fmtPop(g.b, g.base)}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct*2.2)}%;background:${g.color}"></div></div>
+      </div>`;
+    }).join('');
+
+    const sel = T2_GAPS[state.t2Selected];
+    const selPct = Math.round((sel.b / sel.base) * 100);
+    document.getElementById('t2-insp-title').textContent = `🔍 ${sel.name}`;
+    document.getElementById('t2-insp-sub').textContent = `Base: ${sel.base === ADULTS ? '6.2B Adults (15+)' : '8.2B Total Humans'}`;
+    document.getElementById('t2-insp-legend').innerHTML = `
+      <span class="legend-item"><span class="dot" style="background:${sel.color}"></span>Affected: <span class="dyn-num">${fmtPop(sel.b, sel.base)}</span></span>
+      <span class="legend-item"><span class="dot" style="background:#CBD5E1"></span>Not Affected: <span class="dyn-num">${fmtPop(sel.base - sel.b, sel.base)}</span></span>`;
+    renderWaffle('t2-waffle', [{ color: sel.color, count: selPct }, { color: '#CBD5E1', count: 100 - selPct }], 'human');
+    document.getElementById('t2-insp-note').innerHTML = `${sel.note} <button class="cite" data-src="${sel.src}">[${sel.src}]</button>`;
+  }
+
+  function renderTab3() {
+    document.getElementById('t3-kpis').innerHTML = [
+      { l: 'No Valid Passport', v: fmtPop(6.72), s: '~82% of humanity [9]', c: '#EA580C' },
+      { l: 'Hold Valid Passport', v: fmtPop(1.48), s: '~18% of humanity [9]', c: '#0D9488' },
+      { l: 'India + China Without', v: state.unit==='pct' ? '90.0%' : '2.57B', s: 'Of 2.86B combined pop', c: '#E11D48' },
+      { l: 'Highest Sampled', v: state.unit==='pct' ? '86.5%' : '59.7M', s: '🇬🇧 United Kingdom [10]', c: '#6366F1' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    document.getElementById('t3-legend').innerHTML = `
+      <span class="legend-item"><span class="dot" style="background:#EA580C"></span>Without: <span class="dyn-num">${fmtPop(6.72)}</span></span>
+      <span class="legend-item"><span class="dot" style="background:#0D9488"></span>With: <span class="dyn-num">${fmtPop(1.48)}</span></span>`;
+    renderWaffle('t3-waffle', [{ color: '#EA580C', count: 82 }, { color: '#0D9488', count: 18 }], 'passport');
+
+    const sorted = [...T3_PASSPORTS].sort((a, b) => {
+      if (state.t3Sort === 'without') return (100 - a.withPct) < (100 - b.withPct) ? 1 : -1;
+      if (state.t3Sort === 'with') return b.withPct - a.withPct;
+      return b.popM - a.popM;
+    });
+    document.getElementById('t3-bars').innerHTML = sorted.map(r => {
+      const noPct = 100 - r.withPct;
+      const noM = r.popM * (noPct / 100);
+      const valTxt = state.unit === 'pct' ? `${noPct.toFixed(1)}% without` : `${fmtMillions(noM, r.popM)} without`;
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${r.c}</span><span class="bar-val" style="color:var(--coral)">${valTxt}</span></div>
+        <div class="bar-track" style="height:13px;">
+          <div class="bar-fill-seg" style="width:${noPct}%;background:#EA580C"></div>
+          <div class="bar-fill-seg" style="width:${r.withPct}%;background:#0D9488"></div>
+        </div>
+        <div class="bar-sub">${r.note}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTab4() {
+    document.getElementById('t4-kpis').innerHTML = [
+      { l: 'Never Flown in Life', v: fmtPop(6.56), s: '~80% of humanity [12]', c: '#64748B' },
+      { l: 'Fly in a Given Year', v: fmtPop(0.902), s: '~11% of humanity [12]', c: '#0284C7' },
+      { l: 'Top 1% Super-Flyers', v: fmtPop(0.082), s: 'Cause 50% of flight CO₂ [12]', c: '#E11D48' },
+      { l: 'Airlines\' CO₂ Offset', v: state.unit==='pct' ? '0.62%' : '5.9 Mt', s: 'Of ~950 Mt flight CO₂ [13]', c: '#059669' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    document.getElementById('t4-legend').innerHTML = `
+      <span class="legend-item"><span class="dot" style="background:#E11D48"></span>Top 1% Super-Flyers: <span class="dyn-num">${fmtPop(0.082)}</span></span>
+      <span class="legend-item"><span class="dot" style="background:#0284C7"></span>Other Annual Flyers: <span class="dyn-num">${fmtPop(0.82)}</span></span>
+      <span class="legend-item"><span class="dot" style="background:#94A3B8"></span>Didn't Fly This Year: <span class="dyn-num">${fmtPop(7.30)}</span></span>`;
+    renderWaffle('t4-waffle', [{ color: '#E11D48', count: 1 }, { color: '#0284C7', count: 10 }, { color: '#94A3B8', count: 89 }], 'plane', true);
+
+    const funnel = [
+      { l: 'Never flown in their entire life', b: 6.56, c: '#64748B' },
+      { l: 'Flew at least once in a year', b: 0.902, c: '#0284C7' },
+      { l: 'Flew internationally in a year', b: 0.328, c: '#7C3AED' },
+      { l: 'Top 1% frequent flyers → 50% of aviation CO₂', b: 0.082, c: '#E11D48' }
+    ];
+    document.getElementById('t4-funnel').innerHTML = funnel.map(f => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${f.l}</span><span class="bar-val" style="color:${f.c}">${fmtPop(f.b)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, (f.b/POP)*100)}%;background:${f.c}"></div></div>
+      </div>`).join('');
+    updateFlightCalc();
+  }
+
+  function updateFlightCalc() {
+    const s = +document.getElementById('fl-s').value;
+    const m = +document.getElementById('fl-m').value;
+    const l = +document.getElementById('fl-l').value;
+    document.getElementById('fl-s-val').textContent = s;
+    document.getElementById('fl-m-val').textContent = m;
+    document.getElementById('fl-l-val').textContent = l;
+    const co2 = +(s * 0.4 + m * 1.1 + l * 2.8).toFixed(2);
+    const trees = Math.round(co2 * 45);
+    const ng = (co2 / 0.56).toFixed(1);
+    const budPct = Math.round((co2 / 2.3) * 100);
+    const tier = co2 >= 5 ? '🔥 Top 1% Super-Flyer Zone' : co2 > 0 ? '✈️ Top 11% Annual Flyer' : '🌱 Grounded (0 Flight CO₂)';
+    document.getElementById('fl-out').innerHTML = `
+      <div class="mini-tile"><h4>💨 Flight CO₂</h4><p><strong>${state.unit==='pct'?budPct+'% of 2.3t budget':co2+' tonnes/yr'}</strong><br>${tier}</p></div>
+      <div class="mini-tile"><h4>🌳 Trees Needed</h4><p><strong>${trees.toLocaleString()}</strong> mature trees absorbing CO₂ for a full year</p></div>
+      <div class="mini-tile"><h4>🇳🇬 Country Context</h4><p>Equals <strong>${ng}×</strong> an average Nigerian's entire annual carbon footprint</p></div>`;
+  }
+
+  function renderTab5() {
+    document.getElementById('t5-kpis').innerHTML = [
+      { l: 'Global Fossil CO₂', v: state.unit==='pct' ? '100%' : '38,995 Mt', s: 'Global Carbon Budget [15]', c: '#334155' },
+      { l: 'Top 5 Countries', v: fmtCo2(25000), s: 'CN, US, IN, EU, RU [15]', c: '#0284C7' },
+      { l: 'Top 5 Fossil Giants', v: fmtCo2(5710), s: 'Aramco, Coal India... [16]', c: '#EA580C' },
+      { l: 'Voluntary Credits', v: fmtCo2(202), s: 'Retired per year [14]', c: '#059669' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    const isPc = state.t5CMode === 'pc';
+    const cList = [...T5_COUNTRIES].sort((a, b) => isPc ? b.pc - a.pc : b.mt - a.mt);
+    const maxC = isPc ? 15 : 13000;
+    document.getElementById('t5-countries').innerHTML = cList.map(c => {
+      const val = isPc ? `${c.pc} t/person` : fmtCo2(c.mt);
+      const w = ((isPc ? c.pc : c.mt) / maxC) * 100;
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${c.name}</span><span class="bar-val">${val}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, w)}%;background:${isPc?'#7C3AED':'#0284C7'}"></div></div>
+      </div>`;
+    }).join('');
+
+    const zoomTech = state.t5CorpMode === 'tech';
+    document.getElementById('t5-scope-wrap').style.display = zoomTech ? 'flex' : 'none';
+    const corps = zoomTech ? T5_CORPS.filter(c => c.type === 'Big Tech') : T5_CORPS;
+    const maxCorp = zoomTech ? 80 : 1800;
+    document.getElementById('t5-corp-legend').innerHTML = zoomTech
+      ? `<span class="legend-item"><span class="dot" style="background:#6366F1"></span>Big Tech (${state.t5Scope==='mkt'?'Market-Based':'Location-Based Actual Grid'})</span>`
+      : `<span class="legend-item"><span class="dot" style="background:#EA580C"></span>Fossil Carbon Majors</span><span class="legend-item"><span class="dot" style="background:#6366F1"></span>Big Tech</span>`;
+    document.getElementById('t5-corps').innerHTML = corps.map(c => {
+      const mt = zoomTech && state.t5Scope === 'loc' ? c.loc : c.mkt;
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${c.name}</span><span class="bar-val" style="color:${c.color}">${fmtCo2(mt)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(1.5, (mt/maxCorp)*100)}%;background:${c.color}"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTab6() {
+    document.getElementById('t6-kpis').innerHTML = [
+      { l: 'Employed Worldwide', v: state.unit==='pct' ? '44.0% of Earth' : '3.61B', s: 'ILO Nov 2026 [18]', c: '#0284C7' },
+      { l: 'Informal Workers', v: fmtPop(2.10, WORKERS), s: 'No contract/safety net [19]', c: '#EA580C' },
+      { l: 'Global Jobs Gap', v: fmtPop(0.408, WORKERS + 0.408), s: 'Want work, can\'t get it [19]', c: '#E11D48' },
+      { l: 'Youth NEET (15–24)', v: state.unit==='pct' ? '20.4% of youth' : '260M', s: 'No job or school [19]', c: '#7C3AED' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    const lenses = {
+      sector: [
+        { name: 'Services', b: 1.837, cnt: 51, color: '#0284C7' },
+        { name: 'Agriculture', b: 0.931, cnt: 26, color: '#059669' },
+        { name: 'Industry', b: 0.841, cnt: 23, color: '#D97706' }
+      ],
+      skill: [
+        { name: 'Elementary & Ag', b: 1.451, cnt: 40, color: '#059669' },
+        { name: 'Medium-Skill', b: 1.433, cnt: 40, color: '#D97706' },
+        { name: 'High-Skill', b: 0.726, cnt: 20, color: '#6366F1' }
+      ],
+      informal: [
+        { name: 'Informal Jobs', b: 2.10, cnt: 58, color: '#EA580C' },
+        { name: 'Formal Jobs', b: 1.51, cnt: 42, color: '#0D9488' }
+      ]
+    };
+    const curL = lenses[state.t6Lens];
+    document.getElementById('t6-legend').innerHTML = curL.map(x =>
+      `<span class="legend-item"><span class="dot" style="background:${x.color}"></span>${x.name}: <span class="dyn-num">${fmtPop(x.b, WORKERS)}</span></span>`
+    ).join('');
+    renderWaffle('t6-waffle', curL.map(x => ({ color: x.color, count: x.cnt })), 'human');
+
+    const secCol = { Services: '#0284C7', Industry: '#D97706', Agriculture: '#059669' };
+    document.getElementById('t6-isic-filters').innerHTML = ['all', 'Services', 'Industry', 'Agriculture'].map(s =>
+      `<span class="legend-item clickable ${state.t6IsicFilter===s?'active':''}" data-sec="${s}"><span class="dot" style="background:${s==='all'?'#6366F1':secCol[s]}"></span>${s==='all'?'All 14 Sub-Sectors':s}</span>`
+    ).join('');
+
+    const isicList = T6_ISIC.filter(x => state.t6IsicFilter === 'all' || x.sec === state.t6IsicFilter);
+    document.getElementById('t6-isic-bars').innerHTML = isicList.map(x => {
+      const m = WORKERS * 1000 * (x.pct / 100);
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${x.name} <span class="badge" style="background:${secCol[x.sec]}22;color:${secCol[x.sec]}">${x.sec}</span></span><span class="bar-val" style="color:${secCol[x.sec]}">${state.unit==='pct'?x.pct.toFixed(1)+'%':Math.round(m).toLocaleString()+'M'}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(x.pct/26)*100}%;background:${secCol[x.sec]}"></div></div>
+        <div class="bar-sub">${x.ex}</div>
+      </div>`;
+    }).join('');
+
+    const ecos = [...T6_ECOS].sort((a, b) => b[state.t6EcoSort] - a[state.t6EcoSort]);
+    document.getElementById('t6-eco-bars').innerHTML = ecos.map(e => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${e.c}</span><span class="bar-val">${e.serv}% / ${e.ind}% / ${e.agri}%</span></div>
+        <div class="bar-track" style="height:12px;">
+          <div class="bar-fill-seg" style="width:${e.serv}%;background:#0284C7"></div>
+          <div class="bar-fill-seg" style="width:${e.ind}%;background:#D97706"></div>
+          <div class="bar-fill-seg" style="width:${e.agri}%;background:#059669"></div>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('t6-careers').innerHTML = T6_CAREERS.map(c => {
+      const val = c.lowM
+        ? (state.unit === 'pct' ? `${(c.lowM/36.1).toFixed(2)}%–${(c.m/36.1).toFixed(2)}%` : `${c.lowM}M–${c.m}M`)
+        : (state.unit === 'pct' ? `${(c.m/36.1).toFixed(2)}%` : `${c.m}M`);
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${c.name} <button class="cite" data-src="${c.src}">[${c.src}]</button></span><span class="bar-val" style="color:${c.color}">${val}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(c.m/110)*100}%;background:${c.color}"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTab7() {
+    document.getElementById('t7-kpis').innerHTML = [
+      { l: 'Completely Offline', v: fmtPop(2.00), s: 'ITU 2026 [22]', c: '#E11D48' },
+      { l: 'No Mobile Internet', v: fmtPop(3.40), s: 'No personal access [23]', c: '#EA580C' },
+      { l: 'Low-Income Data Centers', v: '<0.1%', s: 'Of global AI compute [25]', c: '#7C3AED' },
+      { l: 'ChatGPT Usage Gap', v: '50×', s: 'High vs. Low income [25]', c: '#0284C7' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    const lenses = {
+      net: {
+        segs: [{ name: 'Mobile Online', b: 4.8, cnt: 59, color: '#0D9488' }, { name: 'Shared/Desktop', b: 1.4, cnt: 17, color: '#0284C7' }, { name: 'Offline', b: 2.0, cnt: 24, color: '#E11D48' }],
+        note: 'Urban internet use is <strong>82%</strong> vs. <strong>63%</strong> rural (19 pp gap); Men <strong>79%</strong> vs. Women <strong>74%</strong> (5 pp gap). [22]'
+      },
+      compute: {
+        segs: [{ name: 'High-Income Compute', b: 78, cnt: 78, color: '#6366F1' }, { name: 'Middle-Income', b: 22, cnt: 22, color: '#D97706' }, { name: 'Low-Income (<0.1%)', b: 0.1, cnt: 0, color: '#E11D48' }],
+        note: 'High-income nations hold ~78% of global data centers and AI clusters; all low-income nations combined hold <strong>under 0.1%</strong>. [25]'
+      },
+      traffic: {
+        segs: [{ name: 'Global North Traffic', b: 69, cnt: 69, color: '#7C3AED' }, { name: 'Global South Traffic', b: 31, cnt: 31, color: '#0D9488' }],
+        note: 'Despite having ~85% of humanity, the Global South generates only <strong>31%</strong> of global generative AI traffic. [24]'
+      }
+    };
+    const cur = lenses[state.t7Lens];
+    document.getElementById('t7-legend').innerHTML = cur.segs.map(s => {
+      const val = state.t7Lens === 'net' ? fmtPop(s.b) : `${s.b}%`;
+      return `<span class="legend-item"><span class="dot" style="background:${s.color}"></span>${s.name}: <span class="dyn-num">${val}</span></span>`;
+    }).join('');
+    renderWaffle('t7-waffle', cur.segs.map(s => ({ color: s.color, count: s.cnt })), 'chip');
+    document.getElementById('t7-waffle-note').innerHTML = cur.note;
+
+    const sim = T7_SIM[state.t7Tier];
+    document.getElementById('t7-sim-out').innerHTML = `
+      <div class="mini-tile"><h4>📶 5GB Data Cost</h4><p><strong>${sim.dataCost}</strong></p></div>
+      <div class="mini-tile"><h4>🧠 Digital Skills</h4><p><strong>${sim.skills}</strong></p></div>
+      <div class="mini-tile"><h4>💬 AI Chat Usage</h4><p><strong>${sim.chatgpt}</strong></p></div>
+      <div class="mini-tile"><h4>🖥️ Local Compute</h4><p><strong>${sim.compute}</strong></p></div>
+      <div class="mini-tile"><h4>🗣️ AI Language Quality</h4><p><strong>${sim.lang}</strong></p></div>`;
+
+    const founds = [
+      { l: '⚡ Electricity Access', n: 99, s: 89 },
+      { l: '🌐 Internet Users', n: 93, s: 69 },
+      { l: '💻 Basic Digital Skills', n: 84, s: 41 },
+      { l: '🤖 Working-Age GenAI Adoption', n: 28.8, s: 16.2 }
+    ];
+    document.getElementById('t7-foundations').innerHTML = founds.map(f => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${f.l}</span><span class="bar-val">North ${f.n}% · South ${f.s}%</span></div>
+        <div class="bar-track" style="margin-bottom:4px;"><div class="bar-fill" style="width:${f.n}%;background:#6366F1"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${f.s}%;background:#EC4899"></div></div>
+      </div>`).join('');
+
+    const diffs = [
+      { c: '🇦🇪 UAE', p: 73.3 }, { c: '🇸🇬 Singapore', p: 64.3 }, { c: '🇳🇴 Norway', p: 52.1 },
+      { c: '🇺🇸 United States', p: 33.0 }, { c: '🌐 Global North Avg', p: 28.8 }, { c: '🌍 Global South Avg', p: 16.2 }
+    ];
+    document.getElementById('t7-diff').innerHTML = diffs.map(d => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${d.c}</span><span class="bar-val" style="color:var(--violet)">${d.p}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${d.p}%;background:#7C3AED"></div></div>
+      </div>`).join('');
+
+    const caps = [
+      { c: '🇺🇸 United States', b: 285.9, col: '#6366F1' },
+      { c: '🌍 Rest of World Combined', b: 283.4, col: '#0284C7' },
+      { c: '🇨🇳 China', b: 12.4, col: '#EA580C' }
+    ];
+    document.getElementById('t7-cap').innerHTML = caps.map(x => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${x.c}</span><span class="bar-val" style="color:${x.col}">${fmtMoney(x.b, 581.7)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(x.b/581.7)*100}%;background:${x.col}"></div></div>
+      </div>`).join('');
+  }
+
+  function renderTab8() {
+    document.getElementById('t8-kpis').innerHTML = [
+      { l: 'Exposed to Conflict Now', v: fmtPop(1.37), s: '1 in 6 humans (ACLED) [29]', c: '#E11D48' },
+      { l: 'Kids in War Zones', v: state.unit==='pct' ? '23.4% of kids' : '589M', s: 'Within 50km of war [30]', c: '#EA580C' },
+      { l: 'Forcibly Displaced', v: fmtPop(0.1178, POP, 2), s: '1 in 70 humans [31]', c: '#D97706' },
+      { l: 'Live Under Autocracy', v: fmtPop(6.07), s: 'V-Dem 2026 [32]', c: '#7C3AED' }
+    ].map(k => `<div class="kpi"><div class="kpi-accent" style="background:${k.c}"></div><div class="kpi-top"><span>${k.l}</span></div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+    const sc = T8_SCALES[state.t8Scale];
+    document.getElementById('t8-waffle-legend').innerHTML = `
+      <span class="legend-item"><span class="dot" style="background:${sc.color}"></span>Affected: <span class="dyn-num">${fmtPop(sc.b)}</span></span>
+      <span class="legend-item"><span class="dot" style="background:#CBD5E1"></span>Not in Scope: <span class="dyn-num">${fmtPop(POP - sc.b)}</span></span>`;
+    renderWaffle('t8-waffle', [{ color: sc.color, count: sc.cnt }, { color: '#CBD5E1', count: 100 - sc.cnt }], 'shield');
+    document.getElementById('t8-scale-head').innerHTML = `<strong style="font-size:1.02rem;">${sc.title}</strong> <span class="badge ${sc.badgeCls}">${sc.badge}</span> <button class="cite" data-src="${sc.src}">[${sc.src}]</button>`;
+    document.getElementById('t8-scale-desc').textContent = sc.desc;
+    document.getElementById('t8-scale-cards').innerHTML = sc.cards.map(c => `<div class="mini-tile"><h4>${c.h}</h4><p>${c.p}</p></div>`).join('');
+
+    const vdem = [
+      { n: 'Electoral Autocracy', pct: 46, c: '#EA580C', ex: 'Elections held, but unfair playing field' },
+      { n: 'Closed Autocracy', pct: 28, c: '#E11D48', ex: 'No multiparty national elections' },
+      { n: 'Electoral Democracy', pct: 19, c: '#0284C7', ex: 'Free & fair multiparty elections' },
+      { n: 'Liberal Democracy', pct: 7, c: '#059669', ex: 'Strong courts, press & minority rights' }
+    ];
+    document.getElementById('t8-vdem').innerHTML = vdem.map(v => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${v.n}</span><span class="bar-val" style="color:${v.c}">${fmtPop(POP*(v.pct/100))}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${v.pct*2}%;background:${v.c}"></div></div>
+        <div class="bar-sub">${v.ex}</div>
+      </div>`).join('');
+
+    const rList = T8_RADAR.filter(r => state.t8Radar === 'all' || r.type === state.t8Radar);
+    document.getElementById('t8-radar').innerHTML = rList.map(r => `
+      <div class="mini-tile">
+        <h4>${r.name} <span class="badge badge-rose">${r.tag}</span></h4>
+        <p>${r.desc}</p>
+      </div>`).join('');
+
+    const disp = [
+      { n: 'Internally Displaced (IDPs — Inside Own Country)', m: 68.7, c: '#D97706' },
+      { n: 'Refugees (Crossed a Border)', m: 41.6, c: '#E11D48' },
+      { n: 'Asylum Seekers (Awaiting Decision)', m: 9.0, c: '#7C3AED' }
+    ];
+    document.getElementById('t8-disp').innerHTML = disp.map(d => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${d.n}</span><span class="bar-val" style="color:${d.c}">${fmtMillions(d.m, 117.8)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(d.m/70)*100}%;background:${d.c}"></div></div>
+      </div>`).join('');
+
+    const wallet = [
+      { n: '🪖 Global Military Spending (Nominal)', b: 2900, c: '#E11D48' },
+      { n: '🕊️ Global Peacebuilding & Peacekeeping', b: 49.2, c: '#059669' }
+    ];
+    document.getElementById('t8-wallet').innerHTML = wallet.map(w => `
+      <div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${w.n}</span><span class="bar-val" style="color:${w.c}">${fmtMoney(w.b, 2900)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, (w.b/2900)*100)}%;background:${w.c}"></div></div>
+      </div>`).join('');
+  }
+
+  function rollHuman() {
+    const pick = (arr) => {
+      let r = Math.random() * 100;
+      for (const [w, val] of arr) { r -= w; if (r <= 0) return val; }
+      return arr[arr.length - 1][1];
+    };
+    const traits = [
+      ['🏙️ Home', pick([[44.8,'Dense City'], [35.6,'Town / Suburb'], [19.6,'Rural Village']])],
+      ['🛂 Passport', pick([[82,'No Valid Passport'], [18,'Holds Valid Passport']])],
+      ['✈️ Flying', pick([[80,'Never Flown Once'], [19,'Flew Occasionally'], [1,'🔥 Top 1% Super-Flyer!']])],
+      ['📶 Internet', pick([[58.5,'Own Mobile Internet'], [17.1,'Shared / Desktop Only'], [24.4,'Completely Offline']])],
+      ['💼 Work', pick([[50.9,'Services Sector'], [25.8,'Agriculture / Farming'], [23.3,'Industry / Factory']])],
+      ['🏛️ Governance', pick([[46,'Electoral Autocracy'], [28,'Closed Autocracy'], [19,'Electoral Democracy'], [7,'Liberal Democracy']])],
+      ['🕊️ Conflict Echo', pick([[16.7,'Active Conflict Zone Now'], [13.3,'War/Coup in Last 5 Yrs'], [20,'Conflict in Last 20 Yrs'], [38,'War in Parents\' Memory'], [12,'Unbroken Peace Since 1945']])],
+      ['💧 Water & Food', pick([[74,'Safe Water & Food'], [26,'Faces Water or Food Gap']])]
+    ];
+    document.getElementById('human-traits').innerHTML = traits.map(([k, v]) => `<div class="trait"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  }
+
+  function renderScaleCompare() {
+    const list = T9_ITEMS[state.t9Cat];
+    const selA = document.getElementById('cmp-a');
+    const selB = document.getElementById('cmp-b');
+    if (selA.dataset.cat !== state.t9Cat) {
+      selA.dataset.cat = state.t9Cat;
+      selA.innerHTML = list.map((x, i) => `<option value="${i}">${x.name}</option>`).join('');
+      selB.innerHTML = list.map((x, i) => `<option value="${i}">${x.name}</option>`).join('');
+      selA.value = '1';
+      selB.value = String(Math.min(list.length - 2, 8));
+    }
+    const a = list[+selA.value] || list[0];
+    const b = list[+selB.value] || list[1];
+    const maxV = Math.max(a.val, b.val);
+    const rA = Math.max(8, Math.sqrt(a.val / maxV) * 68);
+    const rB = Math.max(8, Math.sqrt(b.val / maxV) * 68);
+    const ratio = a.val >= b.val ? (a.val / b.val) : (b.val / a.val);
+    const bigger = a.val >= b.val ? a.name : b.name;
+    const smaller = a.val >= b.val ? b.name : a.name;
+    const unitLbl = state.t9Cat === 'people' ? 'M' : state.t9Cat === 'carbon' ? ' Mt' : 'B';
+    const pre = state.t9Cat === 'money' ? '$' : '';
+    document.getElementById('cmp-visual').innerHTML = `
+      <svg viewBox="0 0 420 175" style="width:100%;max-width:440px;height:auto;">
+        <circle cx="110" cy="86" r="${rA.toFixed(1)}" fill="#6366F1" opacity="0.88"/>
+        <circle cx="310" cy="86" r="${rB.toFixed(1)}" fill="#EC4899" opacity="0.88"/>
+        <text x="110" y="168" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${pre}${a.val.toLocaleString()}${unitLbl}</text>
+        <text x="310" y="168" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${pre}${b.val.toLocaleString()}${unitLbl}</text>
+      </svg>
+      <div class="callout" style="text-align:left;margin-top:6px;">
+        <strong>${bigger}</strong> is <strong>${ratio >= 10 ? Math.round(ratio).toLocaleString() : ratio.toFixed(1)}×</strong> larger than <strong>${smaller}</strong>.
+      </div>`;
+  }
+
+  function renderQuiz() {
+    document.getElementById('quiz-score').textContent = `${state.quizScore} / ${QUIZ.length}`;
+    const box = document.getElementById('quiz-box');
+    if (state.quizIdx >= QUIZ.length) {
+      box.innerHTML = `<div class="callout"><strong>🎉 Quiz Complete! Score: ${state.quizScore} / ${QUIZ.length}</strong><br>Share this page and see if your friends can beat you!</div>
+      <button class="icon-btn" id="quiz-restart" style="margin-top:10px;">🔄 Play Again</button>`;
+      document.getElementById('quiz-restart').onclick = () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; renderQuiz(); };
+      return;
+    }
+    const q = QUIZ[state.quizIdx];
+    box.innerHTML = `<div style="font-weight:800;font-size:0.92rem;margin-bottom:10px;">Q${state.quizIdx+1}. ${q.q}</div>
+      ${q.opts.map((o, i) => `<button class="quiz-opt" data-opt="${i}">${o}</button>`).join('')}
+      <div id="quiz-fb" style="margin-top:8px;"></div>`;
+    box.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.onclick = () => {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const pick = +btn.dataset.opt;
+        box.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+          if (idx === q.ans) b.classList.add('correct');
+          else if (idx === pick) b.classList.add('wrong');
+        });
+        if (pick === q.ans) {
+          state.quizScore++;
+          if (state.quizScore === QUIZ.length) fireConfetti();
+        }
+        document.getElementById('quiz-score').textContent = `${state.quizScore} / ${QUIZ.length}`;
+        document.getElementById('quiz-fb').innerHTML = `<div class="callout">${q.exp}</div>
+          <button class="icon-btn" id="quiz-next" style="margin-top:8px;background:var(--accent);color:#fff;border:none;">${state.quizIdx===QUIZ.length-1?'Finish 🎉':'Next Question →'}</button>`;
+        document.getElementById('quiz-next').onclick = () => { state.quizIdx++; state.quizAnswered = false; renderQuiz(); };
+      };
+    });
+  }
+
+  function fireConfetti() {
+    const cols = ['#6366F1','#EC4899','#10B981','#F59E0B','#38BDF8'];
+    for (let i = 0; i < 42; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * 0.4) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2200);
+    }
+  }
+
+  function renderSources() {
+    const cats = ['all', 'Settlement', 'Life Gaps', 'Passports', 'Flying', 'Carbon', 'Jobs', 'AI & Tech', 'War & Politics'];
+    document.getElementById('src-filters').innerHTML = cats.map(c =>
+      `<button class="pill ${state.srcFilter===c?'active':''}" data-sf="${c}">${c==='all'?'All (34)':c}</button>`
+    ).join('');
+    const q = (document.getElementById('src-search').value || '').toLowerCase();
+    const list = SOURCES.filter(s =>
+      (state.srcFilter === 'all' || s[2] === state.srcFilter) &&
+      (s[1].toLowerCase().includes(q) || s[5].toLowerCase().includes(q) || s[2].toLowerCase().includes(q))
+    );
+    document.getElementById('src-list').innerHTML = list.map(s => `
+      <div class="source-card" id="src-${s[0]}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <strong>[${s[0]}] ${s[1]}</strong>
+          <div><span class="badge ${s[3]==='Official'?'badge-official':'badge-est'}">${s[3]}</span> <span class="badge badge-violet">${s[2]}</span></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:5px;">${s[5]}</p>
+        <a href="${s[4]}" target="_blank" rel="noopener noreferrer">Open Primary Source ↗</a>
+      </div>`).join('');
+  }
+
+  function renderGlossary(q = '') {
+    const ql = q.toLowerCase();
+    const items = GLOSSARY.filter(g => g[1].toLowerCase().includes(ql) || g[2].toLowerCase().includes(ql));
+    document.getElementById('gloss-list').innerHTML = items.map(g => `
+      <div class="source-card" id="gl-${g[0]}">
+        <strong style="display:block;margin-bottom:4px;">${g[1]}</strong>
+        <p style="font-size:0.83rem;color:var(--text-muted);">${g[2]}</p>
+      </div>`).join('');
+  }
+
+  function openSourceModal(id) {
+    const s = SOURCES.find(x => x[0] === +id);
+    if (!s) return;
+    document.getElementById('cm-id').textContent = `[${s[0]}] ${s[1]}`;
+    document.getElementById('cm-body').innerHTML = `
+      <div style="margin-bottom:10px;"><span class="badge ${s[3]==='Official'?'badge-official':'badge-est'}">${s[3]}</span> <span class="badge badge-violet">${s[2]}</span></div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">${s[5]}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="${s[4]}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;background:var(--accent);color:#fff;border:none;">Open Source ↗</a>
+        <button class="icon-btn" id="cm-jump">Jump to Sources Tab ↓</button>
+      </div>`;
+    document.getElementById('cm-jump').onclick = () => {
+      document.getElementById('cite-modal').classList.remove('open');
+      switchTab('t10');
+      state.srcFilter = 'all';
+      document.getElementById('src-search').value = '';
+      renderSources();
+      const card = document.getElementById('src-' + s[0]);
+      if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600); }
+    };
+    document.getElementById('cite-modal').classList.add('open');
+  }
+
+  function downloadCSV() {
+    const rows = [['Tab','Metric','Value_Absolute','Unit','Percent_Share','Source_ID','Source_URL']];
+    T1_3TIER.forEach(d => rows.push(['Settlement', d.name, d.b + 'B', 'People', d.pct + '%', 1, SOURCES[0][4]]));
+    T2_GAPS.forEach(g => rows.push(['Life Gaps', g.name, g.b + 'B', 'People', ((g.b/g.base)*100).toFixed(1)+'%', g.src, SOURCES[+g.src-1][4]]));
+    T3_PASSPORTS.forEach(p => rows.push(['Passports', p.c + ' Without Passport', (p.popM*(100-p.withPct)/100).toFixed(1)+'M', 'People', (100-p.withPct).toFixed(1)+'%', 9, SOURCES[8][4]]));
+    T5_COUNTRIES.forEach(c => rows.push(['Carbon Countries', c.name, c.mt + ' Mt', 'CO2', ((c.mt/GLOBAL_CO2)*100).toFixed(2)+'%', 15, SOURCES[14][4]]));
+    T5_CORPS.forEach(c => rows.push(['Carbon Corps', c.name, c.mkt + ' Mt', 'CO2', ((c.mkt/GLOBAL_CO2)*100).toFixed(3)+'%', c.type==='Big Tech'?17:16, SOURCES[c.type==='Big Tech'?16:15][4]]));
+    T6_ISIC.forEach(x => rows.push(['Global Jobs ISIC', x.name, Math.round(WORKERS*1000*x.pct/100)+'M', 'Workers', x.pct+'%', 18, SOURCES[17][4]]));
+    Object.values(T8_SCALES).forEach(s => rows.push(['War & Politics', s.title, s.b+'B', 'People', s.pct+'%', s.src, SOURCES[+s.src-1][4]]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'planet_earth_unwrapped_data.csv';
+    a.click();
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderAll(pop = false) {
+    renderTab1(); renderTab2(); renderTab3(); renderTab4();
+    renderTab5(); renderTab6(); renderTab7(); renderTab8();
+    renderScaleCompare();
+    if (pop) {
+      const root = document.getElementById('app-root');
+      root.classList.remove('pop-anim');
+      void root.offsetWidth;
+      root.classList.add('pop-anim');
+    }
+  }
+
+  function init() {
+    try {
+      // Tab navigation first so UI is always responsive
+      document.getElementById('tab-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (btn) switchTab(btn.dataset.tab);
+      });
+
+      // Global unit switcher
+      document.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.unit = btn.dataset.unit;
+          document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAll(true);
+        });
+      });
+
+      // Theme toggle
+      document.getElementById('theme-toggle').addEventListener('click', (e) => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        e.currentTarget.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+      });
+
+      // Delegated clicks for citations, glossary terms, jumps, filters
+      document.body.addEventListener('click', (e) => {
+        const cite = e.target.closest('.cite');
+        if (cite) { e.stopPropagation(); openSourceModal(cite.dataset.src); return; }
+
+        const term = e.target.closest('.term');
+        if (term) {
+          document.getElementById('gloss-drawer').classList.add('open');
+          document.getElementById('gloss-search').value = '';
+          renderGlossary('');
+          const card = document.getElementById('gl-' + term.dataset.term);
+          if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600); }
+          return;
+        }
+
+        const jump = e.target.closest('[data-jump]');
+        if (jump) { switchTab(jump.dataset.jump); return; }
+
+        const t2f = e.target.closest('#t2-filters .legend-item');
+        if (t2f) { state.t2Cat = t2f.dataset.cat; renderTab2(); return; }
+
+        const t2b = e.target.closest('#t2-bars .bar-row');
+        if (t2b) { state.t2Selected = +t2b.dataset.idx; renderTab2(); return; }
+
+        const t6f = e.target.closest('#t6-isic-filters .legend-item');
+        if (t6f) { state.t6IsicFilter = t6f.dataset.sec; renderTab6(); return; }
+
+        const sf = e.target.closest('#src-filters .pill');
+        if (sf) { state.srcFilter = sf.dataset.sf; renderSources(); return; }
+      });
+
+      // Pill group bindings
+      const bindPills = (sel, key, fn, attr) => {
+        document.getElementById(sel).addEventListener('click', (e) => {
+          const p = e.target.closest('.pill');
+          if (!p) return;
+          state[key] = p.dataset[attr];
+          document.querySelectorAll(`#${sel} .pill`).forEach(x => x.classList.toggle('active', x === p));
+          fn();
+        });
+      };
+      bindPills('t1-mode-pills', 't1Mode', renderTab1, 'mode');
+      bindPills('t3-sort', 't3Sort', renderTab3, 'sort');
+      bindPills('t5-cmode', 't5CMode', renderTab5, 'mode');
+      bindPills('t5-corpmode', 't5CorpMode', renderTab5, 'mode');
+      bindPills('t5-scope-wrap', 't5Scope', renderTab5, 'scope');
+      bindPills('t6-lens', 't6Lens', renderTab6, 'lens');
+      bindPills('t6-ecosort', 't6EcoSort', renderTab6, 'sort');
+      bindPills('t7-lens', 't7Lens', renderTab7, 'lens');
+      bindPills('t7-sim-pills', 't7Tier', renderTab7, 'tier');
+      bindPills('t8-scales', 't8Scale', renderTab8, 'scale');
+      bindPills('t8-radar-filter', 't8Radar', renderTab8, 'rf');
+      bindPills('t9-cat', 't9Cat', renderScaleCompare, 'cat');
+
+      // Sliders & selects
+      ['fl-s', 'fl-m', 'fl-l'].forEach(id => document.getElementById(id).addEventListener('input', updateFlightCalc));
+      document.getElementById('cmp-a').addEventListener('change', renderScaleCompare);
+      document.getElementById('cmp-b').addEventListener('change', renderScaleCompare);
+      document.getElementById('roll-human').addEventListener('click', rollHuman);
+
+      // Modals & Glossary
+      document.getElementById('cm-close').onclick = () => document.getElementById('cite-modal').classList.remove('open');
+      document.getElementById('cite-modal').onclick = (e) => { if (e.target.id === 'cite-modal') e.target.classList.remove('open'); };
+      document.getElementById('open-glossary').onclick = () => { document.getElementById('gloss-drawer').classList.add('open'); renderGlossary(document.getElementById('gloss-search').value); };
+      document.getElementById('gloss-close').onclick = () => document.getElementById('gloss-drawer').classList.remove('open');
+      document.getElementById('gloss-drawer').onclick = (e) => { if (e.target.id === 'gloss-drawer') e.target.classList.remove('open'); };
+      document.getElementById('gloss-search').addEventListener('input', (e) => renderGlossary(e.target.value));
+      document.getElementById('src-search').addEventListener('input', renderSources);
+
+      // Copy Markdown & CSV Export
+      document.getElementById('copy-md').onclick = (e) => {
+        const md = SOURCES.map(s => `- **[${s[0]}]** ${s[1]} (${s[3]} — ${s[2]}): ${s[4]}`).join('\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(md);
+        e.currentTarget.textContent = '✅ Copied!';
+        setTimeout(() => { document.getElementById('copy-md').textContent = '📋 Copy Markdown Citations'; }, 1800);
+      };
+      document.getElementById('dl-csv').onclick = downloadCSV;
+
+      // Initial render
+      renderAll(false);
+      rollHuman();
+      renderQuiz();
+      renderSources();
+      renderGlossary();
+    } catch (err) {
+      const b = document.getElementById('err-banner');
+      b.style.display = 'block';
+      b.textContent = 'Render Error: ' + err.message;
+      console.error(err);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
