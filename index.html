@@ -720,9 +720,370 @@ button, select, input { font-family: inherit; color: inherit; }
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(100vh) rotate(680deg); opacity: 0; }
 }
+
+/* ========== FUN & INTERACTIVE UPGRADES ========== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #38BDF8, #6366F1, #EC4899, #F59E0B);
+  z-index: 9998;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Animated Hero Gradient & Clickable Earth */
+.hero {
+  background-size: 200% 200%;
+  animation: heroShift 14s ease infinite;
+}
+@keyframes heroShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.earth-orbit {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+.earth-orbit:hover {
+  transform: scale(1.1) rotate(8deg);
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.65));
+}
+.earth-orbit:active { transform: scale(0.95); }
+.earth-orbit.spin-boost { animation: earthSpinBoost 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes earthSpinBoost {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.22) rotate(200deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* Live Planet Pulse Ticker */
+.pulse-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.pulse-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  margin-right: 6px;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.8);
+  animation: livePulse 1.8s infinite;
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.pulse-item {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.pulse-val {
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.pulse-lbl {
+  font-size: 0.7rem;
+  opacity: 0.86;
+  font-weight: 600;
+}
+
+/* Smooth Tab & Card Entrance + Tactile Hover */
+.tab-panel.active {
+  animation: panelSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panelSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kpi-card {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card.spotlight-pulse {
+  animation: spotlightGlow 1.8s ease;
+}
+@keyframes spotlightGlow {
+  0%, 100% { box-shadow: var(--shadow); }
+  25%, 65% { box-shadow: 0 0 0 4px var(--accent), 0 18px 42px rgba(99, 102, 241, 0.28); transform: translateY(-3px); }
+}
+.pill:active, .icon-btn:active, .tab-btn:active, .jump-btn:active, .quiz-opt:active {
+  transform: scale(0.95);
+}
+
+/* Waffle Grid Diagonal Wave + Interactive Hover/Click */
+.waffle-cell {
+  cursor: pointer;
+  animation: waffleWave 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 14ms);
+}
+@keyframes waffleWave {
+  from { opacity: 0; transform: scale(0.45); }
+  to { opacity: 1; transform: scale(1); }
+}
+.waffle-cell:hover {
+  transform: scale(1.26) rotate(-4deg);
+  background: var(--surface);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+  z-index: 4;
+}
+.waffle-cell.pop-click {
+  animation: cellPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cellPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.42) rotate(10deg); }
+  100% { transform: scale(1); }
+}
+
+/* Floating Waffle Tooltip */
+#waffle-tip {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translate(-50%, -115%) scale(0.94);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  max-width: 240px;
+  text-align: center;
+  line-height: 1.3;
+}
+#waffle-tip.show {
+  opacity: 1;
+  transform: translate(-50%, -125%) scale(1);
+}
+
+/* Animated Bar Fills */
+.bar-fill {
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  position: relative;
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+.bar-row:hover .bar-fill {
+  filter: brightness(1.08);
+}
+
+/* Slot-Machine Roll Animation */
+.trait {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+.trait:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.24);
+}
+.trait.rolling {
+  opacity: 0.65;
+  transform: scale(0.96);
+}
+.trait.reveal {
+  animation: traitReveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes traitReveal {
+  from { opacity: 0; transform: translateY(8px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.dice-spin {
+  display: inline-block;
+  animation: diceRoll 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes diceRoll {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(220deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* How Rare Are You? Calculator */
+.rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.rarity-group {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.rarity-group-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 7px;
+}
+.rarity-result {
+  margin-top: 14px;
+  background: var(--hero-grad);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .rarity-result { grid-template-columns: 1fr; }
+}
+.rarity-big {
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.rarity-meter-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.rarity-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34D399, #FDE047, #F472B6);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Floating Emoji Burst & Fun Toast */
+.float-emoji {
+  position: fixed;
+  z-index: 999;
+  font-size: 1.45rem;
+  pointer-events: none;
+  animation: floatUpBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes floatUpBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -90px)) scale(1.35) rotate(var(--rot, 24deg)); }
+}
+#fun-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  z-index: 950;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 11px 16px;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  font-size: 0.85rem;
+  font-weight: 700;
+  max-width: min(520px, 92vw);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+#fun-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Explorer Progress Pill */
+.explore-pill.done {
+  background: linear-gradient(135deg, #059669, #0D9488);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Scale Compare SVG Circle Animation */
+.cmp-circle {
+  transition: r 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+.cmp-halo {
+  animation: haloPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes haloPulse {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  50% { transform: scale(1.08); opacity: 0.08; }
+}
+
+/* Quiz Progress Dots */
+.quiz-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.quiz-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.quiz-dot.current { background: var(--accent); transform: scale(1.25); }
+.quiz-dot.ok { background: var(--emerald); }
+.quiz-dot.bad { background: var(--rose); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress"></div>
 <div id="err-banner"></div>
 
 <header class="topbar">
@@ -736,6 +1097,9 @@ button, select, input { font-family: inherit; color: inherit; }
         <button class="unit-btn active" data-unit="num">123 Numbers</button>
         <button class="unit-btn" data-unit="pct">% Percent</button>
       </div>
+      <button class="icon-btn" id="surprise-btn" title="Jump to a random jaw-dropping fact!">🎲 Surprise Me</button>
+      <button class="icon-btn explore-pill" id="explore-pill" title="Explore all 10 tabs to unlock a trophy!">🗺️ 1/10</button>
+      <button class="icon-btn" id="sfx-toggle" aria-label="Toggle Sound Effects" title="Toggle playful sound effects">🔇 SFX</button>
       <button class="icon-btn" id="open-glossary">📖 Glossary (31)</button>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">🌙 Dark</button>
     </div>
@@ -753,9 +1117,11 @@ button, select, input { font-family: inherit; color: inherit; }
         <span class="hero-pill">📊 10 Interactive Tabs</span>
         <span class="hero-pill">📖 Tap Dotted ⓘ Terms to Define</span>
         <span class="hero-pill">🔗 34 Primary Sources</span>
+        <button class="hero-pill" id="hero-rare-btn" style="cursor:pointer;border:1px solid rgba(255,255,255,0.45);background:rgba(255,255,255,0.22);font-weight:800;">✨ How Rare Are You? →</button>
       </div>
     </div>
-    <svg class="earth-orbit" viewBox="0 0 120 120" aria-hidden="true">
+    <svg class="earth-orbit" id="earth-btn" role="button" tabindex="0" aria-label="Click Earth for a wild planet fact" viewBox="0 0 120 120">
+      <title>Click Earth for a wild planet fact!</title>
       <defs>
         <linearGradient id="earthG" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#38BDF8"/>
@@ -770,6 +1136,28 @@ button, select, input { font-family: inherit; color: inherit; }
         <circle cx="112" cy="60" r="5" fill="#FDE047"/>
       </g>
     </svg>
+    <div class="pulse-strip" aria-label="Live global activity since you opened this page">
+      <div class="pulse-head">
+        <span><span class="live-dot"></span>Live Planet Pulse — Since You Opened This Page</span>
+        <span id="pulse-timer">0s elapsed</span>
+      </div>
+      <div class="pulse-item">
+        <span class="pulse-val" id="pulse-births">0</span>
+        <span class="pulse-lbl">👶 Babies Born (~4.3/s)</span>
+      </div>
+      <div class="pulse-item">
+        <span class="pulse-val" id="pulse-flights">0</span>
+        <span class="pulse-lbl">✈️ Flights Taken Off (~1.2/s)</span>
+      </div>
+      <div class="pulse-item">
+        <span class="pulse-val" id="pulse-co2">0 t</span>
+        <span class="pulse-lbl">🏭 Fossil CO₂ Emitted (~1,236 t/s)</span>
+      </div>
+      <div class="pulse-item">
+        <span class="pulse-val" id="pulse-ai">0</span>
+        <span class="pulse-lbl">🤖 AI Prompts Sent (~35k/s)</span>
+      </div>
+    </div>
   </section>
 
   <!-- 10 Tabs -->
@@ -1246,11 +1634,24 @@ button, select, input { font-family: inherit; color: inherit; }
         <div class="card-head" style="margin-bottom:8px;">
           <div>
             <div class="card-title" style="color:#FFFFFF;">🎲 Roll a Random Human on Earth</div>
-            <div class="card-sub" style="color:rgba(255,255,255,0.85);">Statistically weighted by real 2025–26 global probabilities across every tab</div>
+            <div class="card-sub" style="color:rgba(255,255,255,0.85);">Statistically weighted by real 2025–26 global probabilities across every tab · <span id="roll-count-lbl">Humans rolled: 1</span></div>
           </div>
-          <button class="icon-btn" id="roll-human" style="background:#FFFFFF;color:#0F172A;border:none;">🎲 Roll New Human</button>
+          <button class="icon-btn" id="roll-human" style="background:#FFFFFF;color:#0F172A;border:none;"><span id="roll-dice-icon">🎲</span> Roll New Human</button>
         </div>
         <div class="human-traits" id="human-traits"></div>
+        <div id="human-rarity-note" style="margin-top:10px;font-size:0.8rem;font-weight:700;opacity:0.92;"></div>
+      </div>
+
+      <div class="card col-12" id="rarity-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">✨ How Rare Are YOU on Planet Earth?</div>
+            <div class="card-sub">Tap your traits below to see roughly how many humans out of 8.2 billion share your combination</div>
+          </div>
+          <button class="icon-btn" id="rarity-share-btn" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">🎉 Celebrate & Copy Card</button>
+        </div>
+        <div class="rarity-grid" id="rarity-grid"></div>
+        <div class="rarity-result" id="rarity-result"></div>
       </div>
 
       <div class="card col-7">
@@ -1265,9 +1666,10 @@ button, select, input { font-family: inherit; color: inherit; }
             <button class="pill" data-cat="money">💵 Money ($B)</button>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px;align-items:center;">
           <select id="cmp-a" class="search-input" style="margin:0;"></select>
           <select id="cmp-b" class="search-input" style="margin:0;"></select>
+          <button class="icon-btn" id="cmp-random" title="Pick a random wild comparison">🎲 Random</button>
         </div>
         <div id="cmp-visual" style="text-align:center;"></div>
       </div>
@@ -1276,10 +1678,14 @@ button, select, input { font-family: inherit; color: inherit; }
         <div class="card-head">
           <div>
             <div class="card-title">🎮 Bet You Can't Guess!</div>
-            <div class="card-sub">4 quick reality-check questions — score 4/4 for confetti 🎉</div>
+            <div class="card-sub">4 quick reality-check questions — nail them for confetti 🎉</div>
           </div>
-          <span class="badge badge-violet" id="quiz-score">0 / 4</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="badge badge-amber" id="quiz-streak" style="display:none;">🔥 0</span>
+            <span class="badge badge-violet" id="quiz-score">0 / 4</span>
+          </div>
         </div>
+        <div class="quiz-dots" id="quiz-dots"></div>
         <div id="quiz-box"></div>
       </div>
 
@@ -1357,6 +1763,10 @@ button, select, input { font-family: inherit; color: inherit; }
   </div>
 </div>
 
+<!-- Floating Interactive Waffle Tooltip & Fun Toast -->
+<div id="waffle-tip" role="tooltip"></div>
+<div id="fun-toast" aria-live="polite"></div>
+
 <script>
 (function() {
   const POP = 8.20;      // Billion (2025-26 baseline)
@@ -1422,15 +1832,32 @@ button, select, input { font-family: inherit; color: inherit; }
   const renderWaffle = (elId, segments, iconType = 'human', pulseFirst = false) => {
     const el = document.getElementById(elId);
     if (!el) return;
+    // Map legend labels from the sibling .legend inside the same .card
+    const legendLabels = [];
+    const card = el.closest('.card');
+    if (card) {
+      card.querySelectorAll('.legend-item').forEach(item => {
+        const txt = item.textContent.trim();
+        if (txt) legendLabels.push(txt);
+      });
+    }
+    const unitNoun = iconType === 'plane' ? 'Flyer' : iconType === 'chip' ? 'Share' : iconType === 'shield' ? 'Resident' : 'Human';
     let cells = [];
-    segments.forEach(s => {
-      for (let i = 0; i < s.count; i++) cells.push(s.color);
+    segments.forEach((s, si) => {
+      const lbl = s.name || s.label || (legendLabels.length === segments.length ? legendLabels[si] : '') || '';
+      for (let i = 0; i < s.count; i++) cells.push({ col: s.color, lbl });
     });
-    while (cells.length < 100) cells.push(segments[segments.length - 1].color);
+    const lastIdx = segments.length - 1;
+    const lastSeg = segments[lastIdx];
+    const lastLbl = lastSeg.name || lastSeg.label || (legendLabels.length === segments.length ? legendLabels[lastIdx] : '') || '';
+    while (cells.length < 100) cells.push({ col: lastSeg.color, lbl: lastLbl });
     cells = cells.slice(0, 100);
-    el.innerHTML = cells.map((col, idx) =>
-      `<div class="waffle-cell ${pulseFirst && idx === 0 ? 'pulse' : ''}">${ICONS[iconType](col)}</div>`
-    ).join('');
+    el.innerHTML = cells.map((cell, idx) => {
+      const r = Math.floor(idx / 10);
+      const c = idx % 10;
+      const tip = `${unitNoun} #${idx + 1} of 100${cell.lbl ? ' · ' + cell.lbl : ''} (~82M people/icon)`;
+      return `<div class="waffle-cell ${pulseFirst && idx === 0 ? 'pulse' : ''}" style="--d:${r + c}" data-tip="${tip.replace(/"/g, '&quot;')}">${ICONS[iconType](cell.col)}</div>`;
+    }).join('');
   };
 
   /* ========== DATASETS ========== */
@@ -2135,23 +2562,255 @@ button, select, input { font-family: inherit; color: inherit; }
       </div>`).join('');
   }
 
-  function rollHuman() {
-    const pick = (arr) => {
-      let r = Math.random() * 100;
-      for (const [w, val] of arr) { r -= w; if (r <= 0) return val; }
-      return arr[arr.length - 1][1];
+  /* ========== PLAYFUL SFX, TOASTS & EMOJI BURSTS ========== */
+  let audioCtx = null;
+  let sfxEnabled = false;
+  let toastTimer = null;
+  let rollCount = 0;
+  let quizStreak = 0;
+  let quizHistory = [];
+  const visitedTabs = new Set(['t1']);
+  let explorerAwarded = false;
+
+  function playSfx(type = 'pop') {
+    if (!sfxEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const tone = (freq, dur, delay = 0, wave = 'sine', vol = 0.08) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(vol, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur);
+      };
+      if (type === 'pop') tone(560, 0.07, 0, 'sine', 0.06);
+      else if (type === 'roll') { tone(360, 0.06, 0, 'triangle', 0.06); tone(480, 0.06, 0.07, 'triangle', 0.06); tone(660, 0.1, 0.14, 'triangle', 0.07); }
+      else if (type === 'win') { tone(523.25, 0.12, 0, 'sine', 0.08); tone(659.25, 0.12, 0.08, 'sine', 0.08); tone(783.99, 0.18, 0.16, 'sine', 0.09); }
+      else if (type === 'wrong') { tone(240, 0.16, 0, 'sawtooth', 0.05); tone(190, 0.2, 0.1, 'sawtooth', 0.05); }
+      else if (type === 'fanfare') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, i * 0.08, 'triangle', 0.08)); }
+    } catch (_) {}
+  }
+
+  function showToast(msg, duration = 3600) {
+    const t = document.getElementById('fun-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  function burstEmojis(x, y, emojis = ['🌍', '✨', '✈️', '🏙️', '🤖', '🎉']) {
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-emoji';
+      el.textContent = emojis[i % emojis.length];
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.setProperty('--dx', ((Math.random() - 0.5) * 140).toFixed(0) + 'px');
+      el.style.setProperty('--dy', (-65 - Math.random() * 75).toFixed(0) + 'px');
+      el.style.setProperty('--rot', ((Math.random() - 0.5) * 70).toFixed(0) + 'deg');
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+  }
+
+  const WILD_FACTS = [
+    { tab: 't1', text: '🏙️ Cities exploded from 510M people in 1950 to 3.67 BILLION today — a 7× surge!' },
+    { tab: 't2', text: '💧 Roughly 1 in 4 people on Earth (2.13B) still lack safely managed drinking water at home.' },
+    { tab: 't3', text: '🛂 Over 8 in 10 humans (~6.7B) do NOT hold a valid passport!' },
+    { tab: 't4', text: '✈️ Just 1% of humanity causes roughly HALF of all commercial aviation CO₂ emissions!' },
+    { tab: 't5', text: '🏭 All voluntary carbon credits retired in a year erase less than 2 days of global fossil CO₂.' },
+    { tab: 't6', text: '💼 Earth has ~931M farmers — nearly 47× more than all ~20M software developers combined!' },
+    { tab: 't7', text: '🤖 2 billion people are still completely offline while AI compute is concentrated in a handful of nations.' },
+    { tab: 't8', text: '🕊️ Global military spending ($2.9T) is nearly 59× larger than global peacebuilding ($49.2B).' },
+    { tab: 't9', text: '⏳ 1 million seconds is 11.6 days. 1 billion seconds is 31.7 YEARS!' }
+  ];
+
+  /* ========== LIVE PLANET PULSE TICKER ========== */
+  function startPlanetPulse() {
+    const t0 = Date.now();
+    const bEl = document.getElementById('pulse-births');
+    const fEl = document.getElementById('pulse-flights');
+    const cEl = document.getElementById('pulse-co2');
+    const aEl = document.getElementById('pulse-ai');
+    const tmEl = document.getElementById('pulse-timer');
+    if (!bEl) return;
+    setInterval(() => {
+      const sec = (Date.now() - t0) / 1000;
+      bEl.textContent = Math.floor(sec * 4.3).toLocaleString();
+      fEl.textContent = Math.floor(sec * 1.2).toLocaleString();
+      cEl.textContent = Math.floor(sec * 1236).toLocaleString() + ' t';
+      aEl.textContent = Math.floor(sec * 35000).toLocaleString();
+      if (sec < 60) tmEl.textContent = `${Math.floor(sec)}s elapsed`;
+      else tmEl.textContent = `${Math.floor(sec / 60)}m ${Math.floor(sec % 60)}s elapsed`;
+    }, 180);
+  }
+
+  /* ========== SLOT-MACHINE RANDOM HUMAN ROLLER ========== */
+  const HUMAN_POOLS = [
+    ['🏙️ Home', [[44.8,'Dense City'], [35.6,'Town / Suburb'], [19.6,'Rural Village']]],
+    ['🛂 Passport', [[82,'No Valid Passport'], [18,'Holds Valid Passport']]],
+    ['✈️ Flying', [[80,'Never Flown Once'], [19,'Flew Occasionally'], [1,'🔥 Top 1% Super-Flyer!']]],
+    ['📶 Internet', [[58.5,'Own Mobile Internet'], [17.1,'Shared / Desktop Only'], [24.4,'Completely Offline']]],
+    ['💼 Work', [[50.9,'Services Sector'], [25.8,'Agriculture / Farming'], [23.3,'Industry / Factory']]],
+    ['🏛️ Governance', [[46,'Electoral Autocracy'], [28,'Closed Autocracy'], [19,'Electoral Democracy'], [7,'Liberal Democracy']]],
+    ['🕊️ Conflict Echo', [[16.7,'Active Conflict Zone Now'], [13.3,'War/Coup in Last 5 Yrs'], [20,'Conflict in Last 20 Yrs'], [38,'War in Parents\' Memory'], [12,'Unbroken Peace Since 1945']]],
+    ['💧 Water & Food', [[74,'Safe Water & Food'], [26,'Faces Water or Food Gap']]]
+  ];
+
+  function pickWeighted(arr) {
+    let r = Math.random() * 100;
+    for (const [w, val] of arr) { r -= w; if (r <= 0) return [val, w]; }
+    const last = arr[arr.length - 1];
+    return [last[1], last[0]];
+  }
+
+  function rollHuman(animate = true) {
+    rollCount++;
+    const lbl = document.getElementById('roll-count-lbl');
+    if (lbl) lbl.textContent = `Humans rolled: ${rollCount}`;
+    const dice = document.getElementById('roll-dice-icon');
+    if (dice && animate) {
+      dice.classList.remove('dice-spin');
+      void dice.offsetWidth;
+      dice.classList.add('dice-spin');
+      playSfx('roll');
+    }
+
+    const container = document.getElementById('human-traits');
+    const noteEl = document.getElementById('human-rarity-note');
+
+    const finalize = () => {
+      let combinedP = 1;
+      const picked = HUMAN_POOLS.map(([k, pool]) => {
+        const [val, w] = pickWeighted(pool);
+        combinedP *= (w / 100);
+        return [k, val, w];
+      });
+      container.innerHTML = picked.map(([k, v], i) =>
+        `<div class="trait reveal" style="--i:${i}"><span>${k}</span><strong>${v}</strong></div>`
+      ).join('');
+      const oneIn = Math.max(2, Math.round(1 / combinedP));
+      const isSuperRare = picked[2][1].includes('Top 1%') || oneIn >= 2500;
+      if (noteEl) {
+        noteEl.textContent = isSuperRare
+          ? `🌟 Jackpot Rare Roll! Roughly 1 in ${oneIn.toLocaleString()} humans shares this exact profile.`
+          : `🎯 Roughly 1 in ${oneIn.toLocaleString()} humans shares this combination of traits.`;
+      }
+      if (animate && isSuperRare) {
+        fireConfetti(32);
+        playSfx('fanfare');
+        showToast('🌟 Rare Human Rolled! Check out those odds!');
+      }
     };
-    const traits = [
-      ['🏙️ Home', pick([[44.8,'Dense City'], [35.6,'Town / Suburb'], [19.6,'Rural Village']])],
-      ['🛂 Passport', pick([[82,'No Valid Passport'], [18,'Holds Valid Passport']])],
-      ['✈️ Flying', pick([[80,'Never Flown Once'], [19,'Flew Occasionally'], [1,'🔥 Top 1% Super-Flyer!']])],
-      ['📶 Internet', pick([[58.5,'Own Mobile Internet'], [17.1,'Shared / Desktop Only'], [24.4,'Completely Offline']])],
-      ['💼 Work', pick([[50.9,'Services Sector'], [25.8,'Agriculture / Farming'], [23.3,'Industry / Factory']])],
-      ['🏛️ Governance', pick([[46,'Electoral Autocracy'], [28,'Closed Autocracy'], [19,'Electoral Democracy'], [7,'Liberal Democracy']])],
-      ['🕊️ Conflict Echo', pick([[16.7,'Active Conflict Zone Now'], [13.3,'War/Coup in Last 5 Yrs'], [20,'Conflict in Last 20 Yrs'], [38,'War in Parents\' Memory'], [12,'Unbroken Peace Since 1945']])],
-      ['💧 Water & Food', pick([[74,'Safe Water & Food'], [26,'Faces Water or Food Gap']])]
-    ];
-    document.getElementById('human-traits').innerHTML = traits.map(([k, v]) => `<div class="trait"><span>${k}</span><strong>${v}</strong></div>`).join('');
+
+    if (!animate) { finalize(); return; }
+
+    let ticks = 0;
+    const iv = setInterval(() => {
+      ticks++;
+      container.innerHTML = HUMAN_POOLS.map(([k, pool]) => {
+        const rand = pool[Math.floor(Math.random() * pool.length)][1];
+        return `<div class="trait rolling"><span>${k}</span><strong>${rand}</strong></div>`;
+      }).join('');
+      if (ticks >= 5) {
+        clearInterval(iv);
+        finalize();
+      }
+    }, 65);
+  }
+
+  /* ========== HOW RARE ARE YOU? INTERACTIVE CALCULATOR ========== */
+  const RARITY_CONFIG = [
+    { id: 'home', label: '🏙️ Where You Live', opts: [
+      { k: 'city', t: 'Dense City', p: 0.448 },
+      { k: 'town', t: 'Town / Suburb', p: 0.356 },
+      { k: 'rural', t: 'Rural', p: 0.196 }
+    ]},
+    { id: 'passport', label: '🛂 Valid Passport', opts: [
+      { k: 'yes', t: 'Have One', p: 0.18 },
+      { k: 'no', t: 'No Passport', p: 0.82 }
+    ]},
+    { id: 'fly', label: '✈️ Flying Habit', opts: [
+      { k: 'never', t: 'Never Flown', p: 0.80 },
+      { k: 'some', t: 'Fly Sometimes', p: 0.19 },
+      { k: 'frequent', t: 'Frequent Flyer', p: 0.01 }
+    ]},
+    { id: 'net', label: '📶 Mobile Internet', opts: [
+      { k: 'own', t: 'Own Smartphone', p: 0.585 },
+      { k: 'shared', t: 'Shared / Desktop', p: 0.171 },
+      { k: 'off', t: 'Offline', p: 0.244 }
+    ]},
+    { id: 'work', label: '💼 Main Sector', opts: [
+      { k: 'services', t: 'Services / Tech', p: 0.509 },
+      { k: 'industry', t: 'Industry', p: 0.233 },
+      { k: 'agri', t: 'Farming', p: 0.258 }
+    ]},
+    { id: 'ai', label: '🤖 Generative AI Use', opts: [
+      { k: 'weekly', t: 'Use Weekly', p: 0.16 },
+      { k: 'tried', t: 'Tried Rarely', p: 0.22 },
+      { k: 'no', t: 'Never Used', p: 0.62 }
+    ]}
+  ];
+  const userRarity = { home: 'city', passport: 'yes', fly: 'some', net: 'own', work: 'services', ai: 'weekly' };
+
+  function renderRarityCalc() {
+    const grid = document.getElementById('rarity-grid');
+    const res = document.getElementById('rarity-result');
+    if (!grid || !res) return;
+
+    grid.innerHTML = RARITY_CONFIG.map(g => `
+      <div class="rarity-group">
+        <div class="rarity-group-lbl">${g.label}</div>
+        <div class="pills">
+          ${g.opts.map(o => `<button class="pill ${userRarity[g.id] === o.k ? 'active' : ''}" data-rg="${g.id}" data-rk="${o.k}">${o.t}</button>`).join('')}
+        </div>
+      </div>`).join('');
+
+    let prob = 1;
+    RARITY_CONFIG.forEach(g => {
+      const picked = g.opts.find(o => o.k === userRarity[g.id]) || g.opts[0];
+      prob *= picked.p;
+    });
+    // Adjust slightly for real-world correlation among wealth/passport/internet/AI so estimates stay grounded
+    const adjProb = Math.min(0.45, Math.pow(prob, 0.72));
+    const oneIn = Math.max(2, Math.round(1 / adjProb));
+    const peersM = Math.max(0.5, POP * 1000 * adjProb);
+    const rarityScore = Math.min(99, Math.max(12, Math.round((1 - adjProb) * 100)));
+
+    let title = '🌍 Everyday Global Citizen';
+    if (userRarity.fly === 'frequent' && userRarity.ai === 'weekly') title = '🦄 Ultra-Rare Jet-Setting AI Futurist';
+    else if (userRarity.fly === 'frequent') title = '✈️ Top 1% Global Jet-Setter';
+    else if (userRarity.net === 'off' && userRarity.home === 'rural') title = '🌾 Unplugged Rural Heartland Resident';
+    else if (userRarity.net === 'off') title = '📴 Offline Global Majority Member';
+    else if (userRarity.passport === 'yes' && userRarity.ai === 'weekly') title = '🚀 Hyper-Connected AI Explorer';
+    else if (userRarity.passport === 'yes' && userRarity.fly !== 'never') title = '✨ Connected World Traveler';
+    else if (userRarity.ai === 'weekly') title = '🤖 Early-Adopter AI Native';
+    else if (userRarity.home === 'city') title = '🏙️ Modern Urban Pathfinder';
+    else if (userRarity.home === 'rural') title = '🌿 Grounded Rural Explorer';
+
+    res.innerHTML = `
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.86;font-weight:800;">${title}</div>
+        <div class="rarity-big">~1 in ${oneIn.toLocaleString()} humans</div>
+        <div style="font-size:0.82rem;opacity:0.9;margin-top:3px;">Estimated ~${peersM >= 1000 ? (peersM / 1000).toFixed(2) + 'B' : Math.round(peersM).toLocaleString() + 'M'} people on Earth share your profile (correlation-adjusted).</div>
+        <div class="rarity-meter-track"><div class="rarity-meter-fill" style="width:${rarityScore}%"></div></div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.24);border-radius:14px;padding:10px 14px;min-width:110px;">
+        <div style="font-size:0.68rem;text-transform:uppercase;opacity:0.85;font-weight:800;">Rarity Index</div>
+        <div style="font-size:1.5rem;font-weight:900;">${rarityScore}%</div>
+      </div>`;
+    res.dataset.summary = `🌍 Planet Earth, Unwrapped — My Global Rarity: ${title} (~1 in ${oneIn.toLocaleString()} humans, Rarity Index ${rarityScore}%!)`;
   }
 
   function renderScaleCompare() {
@@ -2177,8 +2836,11 @@ button, select, input { font-family: inherit; color: inherit; }
     const pre = state.t9Cat === 'money' ? '$' : '';
     document.getElementById('cmp-visual').innerHTML = `
       <svg viewBox="0 0 420 175" style="width:100%;max-width:440px;height:auto;">
-        <circle cx="110" cy="86" r="${rA.toFixed(1)}" fill="#6366F1" opacity="0.88"/>
-        <circle cx="310" cy="86" r="${rB.toFixed(1)}" fill="#EC4899" opacity="0.88"/>
+        <circle class="cmp-halo" cx="110" cy="86" r="${(rA + 7).toFixed(1)}" fill="#6366F1"/>
+        <circle class="cmp-halo" cx="310" cy="86" r="${(rB + 7).toFixed(1)}" fill="#EC4899" style="animation-delay:0.8s"/>
+        <circle class="cmp-circle" cx="110" cy="86" r="${rA.toFixed(1)}" fill="#6366F1" opacity="0.9"/>
+        <circle class="cmp-circle" cx="310" cy="86" r="${rB.toFixed(1)}" fill="#EC4899" opacity="0.9"/>
+        <text x="210" y="92" text-anchor="middle" fill="currentColor" opacity="0.45" font-size="13" font-weight="900">VS</text>
         <text x="110" y="168" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${pre}${a.val.toLocaleString()}${unitLbl}</text>
         <text x="310" y="168" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${pre}${b.val.toLocaleString()}${unitLbl}</text>
       </svg>
@@ -2189,11 +2851,28 @@ button, select, input { font-family: inherit; color: inherit; }
 
   function renderQuiz() {
     document.getElementById('quiz-score').textContent = `${state.quizScore} / ${QUIZ.length}`;
+    const streakEl = document.getElementById('quiz-streak');
+    if (streakEl) {
+      streakEl.style.display = quizStreak >= 2 ? 'inline-flex' : 'none';
+      streakEl.textContent = `🔥 ${quizStreak}`;
+    }
+    const dotsEl = document.getElementById('quiz-dots');
+    if (dotsEl) {
+      dotsEl.innerHTML = QUIZ.map((_, i) => {
+        let cls = 'quiz-dot';
+        if (quizHistory[i] === true) cls += ' ok';
+        else if (quizHistory[i] === false) cls += ' bad';
+        else if (i === state.quizIdx) cls += ' current';
+        return `<span class="${cls}"></span>`;
+      }).join('');
+    }
     const box = document.getElementById('quiz-box');
     if (state.quizIdx >= QUIZ.length) {
-      box.innerHTML = `<div class="callout"><strong>🎉 Quiz Complete! Score: ${state.quizScore} / ${QUIZ.length}</strong><br>Share this page and see if your friends can beat you!</div>
+      const perfect = state.quizScore === QUIZ.length;
+      if (state.quizScore >= 3) { fireConfetti(perfect ? 64 : 36); playSfx('fanfare'); }
+      box.innerHTML = `<div class="callout"><strong>🎉 Quiz Complete! Score: ${state.quizScore} / ${QUIZ.length}</strong><br>${perfect ? '🏆 Perfect score! You really know Planet Earth!' : 'Share this page and see if your friends can beat you!'}</div>
       <button class="icon-btn" id="quiz-restart" style="margin-top:10px;">🔄 Play Again</button>`;
-      document.getElementById('quiz-restart').onclick = () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; renderQuiz(); };
+      document.getElementById('quiz-restart').onclick = () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; quizStreak = 0; quizHistory = []; renderQuiz(); };
       return;
     }
     const q = QUIZ[state.quizIdx];
@@ -2211,26 +2890,48 @@ button, select, input { font-family: inherit; color: inherit; }
         });
         if (pick === q.ans) {
           state.quizScore++;
-          if (state.quizScore === QUIZ.length) fireConfetti();
+          quizStreak++;
+          quizHistory[state.quizIdx] = true;
+          fireConfetti(16);
+          playSfx('win');
+        } else {
+          quizStreak = 0;
+          quizHistory[state.quizIdx] = false;
+          playSfx('wrong');
         }
         document.getElementById('quiz-score').textContent = `${state.quizScore} / ${QUIZ.length}`;
+        if (streakEl) {
+          streakEl.style.display = quizStreak >= 2 ? 'inline-flex' : 'none';
+          streakEl.textContent = `🔥 ${quizStreak}`;
+        }
+        if (dotsEl) {
+          dotsEl.innerHTML = QUIZ.map((_, i) => {
+            let cls = 'quiz-dot';
+            if (quizHistory[i] === true) cls += ' ok';
+            else if (quizHistory[i] === false) cls += ' bad';
+            return `<span class="${cls}"></span>`;
+          }).join('');
+        }
         document.getElementById('quiz-fb').innerHTML = `<div class="callout">${q.exp}</div>
           <button class="icon-btn" id="quiz-next" style="margin-top:8px;background:var(--accent);color:#fff;border:none;">${state.quizIdx===QUIZ.length-1?'Finish 🎉':'Next Question →'}</button>`;
-        document.getElementById('quiz-next').onclick = () => { state.quizIdx++; state.quizAnswered = false; renderQuiz(); };
+        document.getElementById('quiz-next').onclick = () => { state.quizIdx++; state.quizAnswered = false; playSfx('pop'); renderQuiz(); };
       };
     });
   }
 
-  function fireConfetti() {
-    const cols = ['#6366F1','#EC4899','#10B981','#F59E0B','#38BDF8'];
-    for (let i = 0; i < 42; i++) {
+  function fireConfetti(count = 44) {
+    const cols = ['#6366F1','#EC4899','#10B981','#F59E0B','#38BDF8','#A855F7'];
+    for (let i = 0; i < count; i++) {
       const p = document.createElement('div');
       p.className = 'confetti-piece';
       p.style.left = (Math.random() * 100) + 'vw';
       p.style.background = cols[i % cols.length];
-      p.style.animationDelay = (Math.random() * 0.4) + 's';
+      p.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+      p.style.width = (7 + Math.random() * 5).toFixed(0) + 'px';
+      p.style.height = (7 + Math.random() * 5).toFixed(0) + 'px';
+      p.style.animationDelay = (Math.random() * 0.45) + 's';
       document.body.appendChild(p);
-      setTimeout(() => p.remove(), 2200);
+      setTimeout(() => p.remove(), 2300);
     }
   }
 
@@ -2304,10 +3005,31 @@ button, select, input { font-family: inherit; color: inherit; }
     a.click();
   }
 
-  function switchTab(id) {
+  function updateExplorePill() {
+    const ep = document.getElementById('explore-pill');
+    if (!ep) return;
+    const n = visitedTabs.size;
+    ep.textContent = n >= 10 ? '🏆 10/10' : `🗺️ ${n}/10`;
+    if (n >= 10) {
+      ep.classList.add('done');
+      if (!explorerAwarded) {
+        explorerAwarded = true;
+        fireConfetti(60);
+        playSfx('fanfare');
+        showToast('🏆 Planet Explorer Complete! You explored all 10 tabs!', 4500);
+      }
+    }
+  }
+
+  function switchTab(id, scrollTop = true) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === id));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const activeBtn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
+    if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    visitedTabs.add(id);
+    updateExplorePill();
+    playSfx('pop');
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderAll(pop = false) {
@@ -2335,6 +3057,7 @@ button, select, input { font-family: inherit; color: inherit; }
         btn.addEventListener('click', () => {
           state.unit = btn.dataset.unit;
           document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('active', b === btn));
+          playSfx('pop');
           renderAll(true);
         });
       });
@@ -2345,10 +3068,131 @@ button, select, input { font-family: inherit; color: inherit; }
         const next = cur === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         e.currentTarget.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+        playSfx('pop');
       });
 
-      // Delegated clicks for citations, glossary terms, jumps, filters
+      // Sound effects toggle
+      const sfxBtn = document.getElementById('sfx-toggle');
+      if (sfxBtn) {
+        sfxBtn.addEventListener('click', () => {
+          sfxEnabled = !sfxEnabled;
+          sfxBtn.textContent = sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+          if (sfxEnabled) playSfx('win');
+        });
+      }
+
+      // Surprise Me button
+      const surpriseBtn = document.getElementById('surprise-btn');
+      if (surpriseBtn) {
+        surpriseBtn.addEventListener('click', () => {
+          const fact = WILD_FACTS[Math.floor(Math.random() * WILD_FACTS.length)];
+          switchTab(fact.tab, false);
+          playSfx('roll');
+          const panel = document.getElementById(fact.tab);
+          if (panel) {
+            const cards = panel.querySelectorAll('.card');
+            const target = cards[Math.floor(Math.random() * cards.length)] || panel;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.remove('spotlight-pulse');
+            void target.offsetWidth;
+            target.classList.add('spotlight-pulse');
+          }
+          showToast(fact.text, 4400);
+        });
+      }
+
+      // Explorer pill info toast
+      const explorePill = document.getElementById('explore-pill');
+      if (explorePill) {
+        explorePill.addEventListener('click', () => {
+          const n = visitedTabs.size;
+          showToast(n >= 10
+            ? '🏆 You explored all 10 tabs of Planet Earth, Unwrapped!'
+            : `🗺️ You've explored ${n} of 10 tabs — visit all 10 to unlock the Planet Explorer trophy!`);
+          playSfx('pop');
+        });
+      }
+
+      // Hero "How Rare Are You?" shortcut
+      const heroRareBtn = document.getElementById('hero-rare-btn');
+      if (heroRareBtn) {
+        heroRareBtn.addEventListener('click', () => {
+          switchTab('t9', false);
+          const rc = document.getElementById('rarity-card');
+          if (rc) {
+            setTimeout(() => {
+              rc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              rc.classList.remove('spotlight-pulse');
+              void rc.offsetWidth;
+              rc.classList.add('spotlight-pulse');
+            }, 80);
+          }
+        });
+      }
+
+      // Clickable spinning Earth in hero
+      const earthBtn = document.getElementById('earth-btn');
+      if (earthBtn) {
+        const triggerEarth = () => {
+          earthBtn.classList.remove('spin-boost');
+          void earthBtn.offsetWidth;
+          earthBtn.classList.add('spin-boost');
+          const rect = earthBtn.getBoundingClientRect();
+          burstEmojis(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          playSfx('win');
+          const fact = WILD_FACTS[Math.floor(Math.random() * WILD_FACTS.length)];
+          showToast(fact.text, 4000);
+        };
+        earthBtn.addEventListener('click', triggerEarth);
+        earthBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerEarth(); } });
+      }
+
+      // Scroll progress bar
+      const progBar = document.getElementById('scroll-progress');
+      if (progBar) {
+        window.addEventListener('scroll', () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          progBar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
+        }, { passive: true });
+      }
+
+      // Interactive Waffle Grid hover tooltips & click pop
+      const wTip = document.getElementById('waffle-tip');
+      if (wTip) {
+        document.body.addEventListener('mouseover', (e) => {
+          const cell = e.target.closest('.waffle-cell');
+          if (!cell || !cell.dataset.tip) return;
+          const r = cell.getBoundingClientRect();
+          wTip.textContent = cell.dataset.tip;
+          wTip.style.left = Math.max(120, Math.min(window.innerWidth - 120, r.left + r.width / 2)) + 'px';
+          wTip.style.top = r.top + 'px';
+          wTip.classList.add('show');
+        });
+        document.body.addEventListener('mouseout', (e) => {
+          if (e.target.closest('.waffle-cell')) wTip.classList.remove('show');
+        });
+      }
+
+      // Delegated clicks for citations, glossary terms, jumps, filters, waffle pop, rarity pills
       document.body.addEventListener('click', (e) => {
+        const wCell = e.target.closest('.waffle-cell');
+        if (wCell) {
+          wCell.classList.remove('pop-click');
+          void wCell.offsetWidth;
+          wCell.classList.add('pop-click');
+          playSfx('pop');
+          if (wCell.dataset.tip) showToast('👤 ' + wCell.dataset.tip, 2200);
+          return;
+        }
+
+        const rPill = e.target.closest('#rarity-grid .pill');
+        if (rPill) {
+          userRarity[rPill.dataset.rg] = rPill.dataset.rk;
+          playSfx('pop');
+          renderRarityCalc();
+          return;
+        }
+
         const cite = e.target.closest('.cite');
         if (cite) { e.stopPropagation(); openSourceModal(cite.dataset.src); return; }
 
@@ -2366,16 +3210,16 @@ button, select, input { font-family: inherit; color: inherit; }
         if (jump) { switchTab(jump.dataset.jump); return; }
 
         const t2f = e.target.closest('#t2-filters .legend-item');
-        if (t2f) { state.t2Cat = t2f.dataset.cat; renderTab2(); return; }
+        if (t2f) { state.t2Cat = t2f.dataset.cat; playSfx('pop'); renderTab2(); return; }
 
         const t2b = e.target.closest('#t2-bars .bar-row');
-        if (t2b) { state.t2Selected = +t2b.dataset.idx; renderTab2(); return; }
+        if (t2b) { state.t2Selected = +t2b.dataset.idx; playSfx('pop'); renderTab2(); return; }
 
         const t6f = e.target.closest('#t6-isic-filters .legend-item');
-        if (t6f) { state.t6IsicFilter = t6f.dataset.sec; renderTab6(); return; }
+        if (t6f) { state.t6IsicFilter = t6f.dataset.sec; playSfx('pop'); renderTab6(); return; }
 
         const sf = e.target.closest('#src-filters .pill');
-        if (sf) { state.srcFilter = sf.dataset.sf; renderSources(); return; }
+        if (sf) { state.srcFilter = sf.dataset.sf; playSfx('pop'); renderSources(); return; }
       });
 
       // Pill group bindings
@@ -2385,6 +3229,7 @@ button, select, input { font-family: inherit; color: inherit; }
           if (!p) return;
           state[key] = p.dataset[attr];
           document.querySelectorAll(`#${sel} .pill`).forEach(x => x.classList.toggle('active', x === p));
+          playSfx('pop');
           fn();
         });
       };
@@ -2405,7 +3250,34 @@ button, select, input { font-family: inherit; color: inherit; }
       ['fl-s', 'fl-m', 'fl-l'].forEach(id => document.getElementById(id).addEventListener('input', updateFlightCalc));
       document.getElementById('cmp-a').addEventListener('change', renderScaleCompare);
       document.getElementById('cmp-b').addEventListener('change', renderScaleCompare);
-      document.getElementById('roll-human').addEventListener('click', rollHuman);
+      const cmpRand = document.getElementById('cmp-random');
+      if (cmpRand) {
+        cmpRand.addEventListener('click', () => {
+          const list = T9_ITEMS[state.t9Cat];
+          const iA = Math.floor(Math.random() * list.length);
+          let iB = Math.floor(Math.random() * list.length);
+          if (iB === iA) iB = (iA + 1) % list.length;
+          document.getElementById('cmp-a').value = String(iA);
+          document.getElementById('cmp-b').value = String(iB);
+          playSfx('roll');
+          renderScaleCompare();
+        });
+      }
+      document.getElementById('roll-human').addEventListener('click', () => rollHuman(true));
+
+      const rarityShareBtn = document.getElementById('rarity-share-btn');
+      if (rarityShareBtn) {
+        rarityShareBtn.addEventListener('click', () => {
+          const res = document.getElementById('rarity-result');
+          const txt = (res && res.dataset.summary) || 'Planet Earth, Unwrapped';
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          fireConfetti(36);
+          playSfx('fanfare');
+          rarityShareBtn.textContent = '✅ Copied!';
+          showToast('🎉 Rarity card copied to clipboard!');
+          setTimeout(() => { rarityShareBtn.textContent = '🎉 Celebrate & Copy Card'; }, 1800);
+        });
+      }
 
       // Modals & Glossary
       document.getElementById('cm-close').onclick = () => document.getElementById('cite-modal').classList.remove('open');
@@ -2427,10 +3299,12 @@ button, select, input { font-family: inherit; color: inherit; }
 
       // Initial render
       renderAll(false);
-      rollHuman();
+      rollHuman(false);
+      renderRarityCalc();
       renderQuiz();
       renderSources();
       renderGlossary();
+      startPlanetPulse();
     } catch (err) {
       const b = document.getElementById('err-banner');
       b.style.display = 'block';
