@@ -1073,6 +1073,137 @@ button, select, input { font-family: inherit; color: inherit; }
 .quiz-dot.ok { background: var(--emerald); }
 .quiz-dot.bad { background: var(--rose); }
 
+/* Ask Further Floating Button, Card Trigger & Modal */
+.ask-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 420;
+  border: none;
+  background: var(--hero-grad);
+  color: #FFFFFF;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.ask-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 34px rgba(79, 70, 229, 0.48);
+}
+.ask-fab:active { transform: scale(0.95); }
+.card-ask-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.card-ask-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+.human-card .card-ask-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+.human-card .card-ask-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+.ask-modal {
+  max-width: 600px;
+}
+.ask-ctx {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.ask-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ask-faq-item {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.ask-faq-item.open { border-color: var(--accent); background: var(--surface); }
+.ask-faq-q {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ask-faq-a {
+  display: none;
+  padding: 0 12px 11px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+.ask-faq-item.open .ask-faq-a { display: block; }
+.ask-textarea {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.ask-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1762,6 +1893,29 @@ button, select, input { font-family: inherit; color: inherit; }
     <div id="gloss-list"></div>
   </div>
 </div>
+
+<!-- Ask Further Modal -->
+<div class="overlay" id="ask-modal">
+  <div class="modal ask-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:1.08rem;">💬 Ask Further &amp; Methodology</strong>
+      <button class="icon-btn" id="ask-close">✕</button>
+    </div>
+    <div class="ask-ctx" id="ask-ctx">🌍 Planet Earth, Unwrapped</div>
+    <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:7px;">Instant Methodology &amp; Deep-Dive Q&amp;A</div>
+    <div class="ask-faq-list" id="ask-faq-list"></div>
+    <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:6px;">Ask Your Own Question</div>
+    <textarea id="ask-input" class="ask-textarea" placeholder="Type anything you'd like to dig deeper into (e.g. 'How does Singapore's consumption-based CO₂ compare to territorial CO₂?')..."></textarea>
+    <div class="ask-actions">
+      <button class="icon-btn" id="ask-copy-ai" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">📋 Copy Prompt for AI</button>
+      <button class="icon-btn" id="ask-google">🔍 Search Google</button>
+      <button class="icon-btn" id="ask-github">🐙 Ask on GitHub</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Ask Further Button -->
+<button class="ask-fab" id="ask-fab" aria-label="Ask further about this page">💬 Ask Further</button>
 
 <!-- Floating Interactive Waffle Tooltip & Fun Toast -->
 <div id="waffle-tip" role="tooltip"></div>
@@ -3296,6 +3450,148 @@ button, select, input { font-family: inherit; color: inherit; }
         setTimeout(() => { document.getElementById('copy-md').textContent = '📋 Copy Markdown Citations'; }, 1800);
       };
       document.getElementById('dl-csv').onclick = downloadCSV;
+
+      // Ask Further & Methodology Modal
+      const TAB_FAQS = {
+        t1: [
+          ['Why do UN 3-Tier and National 2-Tier urban numbers differ?', 'Each country defines "urban" differently (some count towns of 200 people, others require 10,000+). The UN DEGURBA 3-Tier standard uses uniform satellite + 1 km² population-density grids worldwide so countries can be compared apples-to-apples.'],
+          ['What counts as a "Dense City" vs "Town & Suburb"?', 'Under UN DEGURBA, a City (Urban Centre) has ≥50,000 people at ≥1,500 people/km². Towns & Suburbs (Urban Clusters) have ≥5,000 people at ≥300 people/km². Everything less dense is Rural.']
+        ],
+        t2: [
+          ['Why does it say "De-Duplicated" Life Gaps?', 'Many people experience multiple gaps at once (e.g., lacking both safe water and sanitation). Each bar shows the standalone affected population for that specific indicator rather than adding them together.'],
+          ['What does "Safely Managed" water or sanitation mean?', 'WHO/UNICEF JMP defines safely managed drinking water as improved water located on premises, available when needed, and free from fecal/chemical contamination.']
+        ],
+        t3: [
+          ['How is global passport ownership (~18%) estimated?', 'No single UN agency tracks every country\'s valid passport count, so this combines official government disclosures (US State Dept, UK Home Office, India MEA, China NIA, etc.) with population-weighted estimates for other nations.'],
+          ['Why do some wealthy countries have lower passport rates?', 'Large countries with vast domestic travel options (like the US at ~51% or Brazil) have lower passport ownership than small or internationally connected nations (like Singapore or the UK).']
+        ],
+        t4: [
+          ['How is the Flight Footprint Calculator computed?', 'It multiplies your annual round-trip economy flights by standard per-flight emission factors: Short-haul × 0.4 t, Medium-haul × 1.1 t, and Long-haul × 2.8 t CO₂e (including high-altitude non-CO₂ warming effects), then compares that against the 2.3 t/yr Paris-aligned personal budget and Nigeria\'s 0.56 t/yr average.'],
+          ['How can 1% of people cause ~50% of aviation CO₂?', 'Around 80% of humanity has never flown, and ~89% doesn\'t fly in a given year. Frequent business/long-haul flyers taking many flights per year account for roughly half of all commercial passenger aviation emissions.']
+        ],
+        t5: [
+          ['How is CO₂ emission per person calculated & what does it include?', 'Formula: National territorial fossil CO₂ ÷ Total population (Global Carbon Budget [15]). INCLUDES: fossil fuel burning (coal, oil, gas for electricity, heat, transport, industry) plus industrial process CO₂ (cement production & gas flaring) within a country\'s borders. EXCLUDES: non-CO₂ gases (methane, N₂O), deforestation/land-use change (LULUCF), international aviation/shipping bunker fuels, and consumption-based emissions embodied in imported goods.'],
+          ['Why does Singapore or China look different under consumption-based CO₂?', 'Territorial accounting assigns emissions where fuel is burned. Manufacturing hubs (like China) look higher because they make exported goods; trade-heavy importers (like Singapore, EU, US) have higher consumption-based footprints when imported goods and international aviation/shipping are added.'],
+          ['What is Market-Based vs. Location-Based Scope 2 for Big Tech?', 'Location-based measures actual CO₂ from the physical local power grid a data center plugs into. Market-based lets companies subtract renewable energy certificates (RECs) they buy elsewhere, making reported emissions look much smaller.']
+        ],
+        t6: [
+          ['How is the global workforce (3.61B) categorized?', 'Using ILO\'s ISIC Rev. 4 international standard across 14 economic sub-sectors grouped into Services (50.9%), Agriculture (25.8%), and Industry (23.3%).'],
+          ['What counts as "informal" employment?', 'Workers without formal contracts, social security, or labor protections — including smallholder farmers, street vendors, and gig/casual laborers (~58% of the global workforce).']
+        ],
+        t7: [
+          ['Why are 2 billion people still offline if smartphones are everywhere?', 'Connectivity divides into a "coverage gap" (no mobile broadband signal) and a much larger "usage gap" (signal exists, but handsets, data plans, electricity, or digital literacy remain unaffordable).'],
+          ['How is AI compute share estimated?', 'Based on tracked frontier data-center GPU clusters and private AI investment flows (Stanford AI Index & Epoch AI), which are heavily concentrated in the US and China.']
+        ],
+        t8: [
+          ['How is "War in Parents\' Memory" calculated?', 'It groups countries by the most recent major armed conflict or coup on their territory across 4 time horizons (Active now, Last 5 yrs, Last 20 yrs, and Post-1945/Parents\' memory) using ACLED and UCDP conflict datasets.'],
+          ['How are governance categories defined?', 'Based on the V-Dem Institute\'s Regimes of the World classification: Liberal Democracy, Electoral Democracy, Electoral Autocracy, and Closed Autocracy.']
+        ],
+        t9: [
+          ['How are the "How Rare Are You?" odds calculated?', 'It multiplies the global probabilities of your 6 selected traits and applies a correlation adjustment (exponent 0.72) because traits like passport ownership, flying, mobile internet, and AI usage cluster together in real life rather than being strictly independent.'],
+          ['How do True Area Circles work?', 'Circle radius is scaled by the square root of each value (r ∝ √value) so the visual AREA of each circle is accurately proportional to the ratio between the two numbers.']
+        ],
+        t10: [
+          ['Where do all the numbers on this site come from?', 'Every metric is linked to one of the 34 primary sources listed in this tab (UN DESA, WHO/UNICEF, IPCC, Global Carbon Project, ILO, ITU, V-Dem, UNHCR, ACLED, Stanford AI Index, etc.).'],
+          ['Can I download the raw data?', 'Yes! Click "⬇️ Download Full CSV" in Tab 10 to export the structured datasets with source IDs and URLs.']
+        ]
+      };
+
+      let currentAskContext = { tabId: 't1', tabName: '🏙️ Where We Live', cardTitle: '' };
+
+      function getActiveTabInfo() {
+        const btn = document.querySelector('.tab-btn.active');
+        return {
+          tabId: btn ? btn.dataset.tab : 't1',
+          tabName: btn ? btn.textContent.trim() : '🌍 Planet Earth, Unwrapped'
+        };
+      }
+
+      function openAskModal(cardTitle = '') {
+        const info = getActiveTabInfo();
+        currentAskContext = { tabId: info.tabId, tabName: info.tabName, cardTitle };
+        const ctxEl = document.getElementById('ask-ctx');
+        if (ctxEl) ctxEl.textContent = cardTitle ? `${info.tabName} · ${cardTitle}` : info.tabName;
+
+        const faqs = TAB_FAQS[info.tabId] || TAB_FAQS.t5;
+        const listEl = document.getElementById('ask-faq-list');
+        if (listEl) {
+          listEl.innerHTML = faqs.map(([q, a], i) => `
+            <div class="ask-faq-item ${i === 0 ? 'open' : ''}">
+              <button class="ask-faq-q" type="button"><span>${q}</span><span>${i === 0 ? '−' : '+'}</span></button>
+              <div class="ask-faq-a">${a}</div>
+            </div>`).join('');
+          listEl.querySelectorAll('.ask-faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const item = btn.closest('.ask-faq-item');
+              const isOpen = item.classList.toggle('open');
+              btn.lastElementChild.textContent = isOpen ? '−' : '+';
+              playSfx('pop');
+            });
+          });
+        }
+        const inp = document.getElementById('ask-input');
+        if (inp) inp.value = '';
+        document.getElementById('ask-modal').classList.add('open');
+        playSfx('pop');
+      }
+
+      // Inject subtle "💬 Ask" button into each card header across all tabs
+      document.querySelectorAll('.tab-panel .card .card-head').forEach(head => {
+        if (head.querySelector('.card-ask-btn')) return;
+        const titleEl = head.querySelector('.card-title');
+        const titleTxt = titleEl ? titleEl.textContent.trim() : '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card-ask-btn';
+        btn.textContent = '💬 Ask';
+        btn.title = 'Ask further or view methodology for this card';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openAskModal(titleTxt);
+        });
+        head.appendChild(btn);
+      });
+
+      const askFab = document.getElementById('ask-fab');
+      if (askFab) askFab.addEventListener('click', () => openAskModal(''));
+      const askClose = document.getElementById('ask-close');
+      if (askClose) askClose.onclick = () => document.getElementById('ask-modal').classList.remove('open');
+      const askModal = document.getElementById('ask-modal');
+      if (askModal) askModal.onclick = (e) => { if (e.target.id === 'ask-modal') askModal.classList.remove('open'); };
+
+      const getAskText = () => (document.getElementById('ask-input').value || '').trim();
+      const buildContextPrompt = () => {
+        const q = getAskText() || `Explain the methodology and caveats behind ${currentAskContext.cardTitle || currentAskContext.tabName}.`;
+        return `Context: Planet Earth, Unwrapped — ${currentAskContext.tabName}${currentAskContext.cardTitle ? ' (' + currentAskContext.cardTitle + ')' : ''} (2025–26 global data).\nQuestion: ${q}`;
+      };
+
+      const askCopyAi = document.getElementById('ask-copy-ai');
+      if (askCopyAi) {
+        askCopyAi.addEventListener('click', () => {
+          const prompt = buildContextPrompt();
+          if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
+          askCopyAi.textContent = '✅ Prompt Copied!';
+          showToast('📋 Question + chart context copied — paste into Gemini or any AI!');
+          playSfx('win');
+          setTimeout(() => { askCopyAi.textContent = '📋 Copy Prompt for AI'; }, 1800);
+        });
+      }
+      const askGoogle = document.getElementById('ask-google');
+      if (askGoogle) {
+        askGoogle.addEventListener('click', () => {
+          const q = getAskText() || `${currentAskContext.cardTitle || currentAskContext.tabName} methodology data`;
+          window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+        });
+      }
+      const askGithub = document.getElementById('ask-github');
+      if (askGithub) {
+        askGithub.addEventListener('click', () => {
+          const q = getAskText() || `Question about ${currentAskContext.cardTitle || currentAskContext.tabName}`;
+          const title = `[Question] ${q.slice(0, 72)}`;
+          const body = `**Section:** ${currentAskContext.tabName}${currentAskContext.cardTitle ? ' — ' + currentAskContext.cardTitle : ''}\n\n**Question:**\n${q}\n`;
+          window.open(`https://github.com/porkeypine/global-population-explorer/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
 
       // Initial render
       renderAll(false);
