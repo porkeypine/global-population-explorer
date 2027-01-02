@@ -6,7 +6,7 @@
 <title>Planet Earth, Unwrapped — Population, Inequality, Carbon, Jobs, AI & Conflict</title>
 <meta name="description" content="Interactive 10-tab visual explorer of humanity's 8.2 billion people: where we live, life gaps, passports, flying, carbon & Big Tech, global jobs, AI divide, war & politics, and scale comparisons.">
 <meta property="og:title" content="Planet Earth, Unwrapped 🌍">
-<meta property="og:description" content="8.2 billion humans, 10 interactive visual tabs, 34 primary sources. Explore urbanization, passports, aviation, carbon, jobs, AI inequality, and conflict.">
+<meta property="og:description" content="8.2 billion humans, 10 interactive visual tabs, 35 primary sources. Explore urbanization, passports, aviation, carbon, jobs, AI inequality, and conflict.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#6366F1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
@@ -1247,7 +1247,7 @@ button, select, input { font-family: inherit; color: inherit; }
         <span class="hero-pill">👥 8.20B People (2025–26)</span>
         <span class="hero-pill">📊 10 Interactive Tabs</span>
         <span class="hero-pill">📖 Tap Dotted ⓘ Terms to Define</span>
-        <span class="hero-pill">🔗 34 Primary Sources</span>
+        <span class="hero-pill">🔗 35 Primary Sources</span>
         <button class="hero-pill" id="hero-rare-btn" style="cursor:pointer;border:1px solid rgba(255,255,255,0.45);background:rgba(255,255,255,0.22);font-weight:800;">✨ How Rare Are You? →</button>
       </div>
     </div>
@@ -1652,11 +1652,16 @@ button, select, input { font-family: inherit; color: inherit; }
       <div class="card col-6">
         <div class="card-head">
           <div>
-            <div class="card-title">💰 Private AI Investment & Hardware Chasm (2025)</div>
-            <div class="card-sub">$581.7B total private AI funding — US takes nearly half <button class="cite" data-src="26">[26]</button></div>
+            <div class="card-title">💰 AI Investment & Hardware Chasm (2025)</div>
+            <div class="card-sub">Private VC plus China's state-backed &amp; SOE AI capital <button class="cite" data-src="26">[26]</button><button class="cite" data-src="35">[35]</button></div>
+          </div>
+          <div class="pills" id="t7-cap-mode">
+            <button class="pill active" data-mode="incl">Incl. China State</button>
+            <button class="pill" data-mode="priv">Private Only</button>
           </div>
         </div>
         <div class="bar-list" id="t7-cap"></div>
+        <div class="callout" style="margin-top:10px;" id="t7-cap-note"></div>
         <div class="mini-grid" style="margin-top:12px;">
           <div class="mini-tile">
             <h4>🖥️ 20,000× Server Gap</h4>
@@ -1855,7 +1860,7 @@ button, select, input { font-family: inherit; color: inherit; }
       <div class="card col-12">
         <div class="card-head">
           <div>
-            <div class="card-title">📚 34 Primary Sources & Methodology Ledger</div>
+            <div class="card-title">📚 35 Primary Sources & Methodology Ledger</div>
             <div class="card-sub">Filter by tab or search any report — export all datasets to CSV for Excel or Antigravity</div>
           </div>
           <div class="pills">
@@ -1863,7 +1868,7 @@ button, select, input { font-family: inherit; color: inherit; }
             <button class="icon-btn" id="dl-csv" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">⬇️ Download Full CSV</button>
           </div>
         </div>
-        <input type="text" id="src-search" class="search-input" placeholder="Search 34 sources (e.g., UN, IPCC, ILO, V-Dem, UNHCR, Stanford)...">
+        <input type="text" id="src-search" class="search-input" placeholder="Search 35 sources (e.g., UN, IPCC, ILO, V-Dem, UNHCR, Stanford)...">
         <div class="pills" id="src-filters" style="margin-bottom:14px;"></div>
         <div id="src-list"></div>
       </div>
@@ -1943,6 +1948,7 @@ button, select, input { font-family: inherit; color: inherit; }
     t6EcoSort: 'serv',
     t7Lens: 'net',
     t7Tier: 'low',
+    t7CapMode: 'incl',
     t8Scale: 'now',
     t8Radar: 'all',
     t9Cat: 'people',
@@ -2240,8 +2246,8 @@ button, select, input { font-family: inherit; color: inherit; }
       { id: 'milnom', name: '🪖 Global Military Spend (Nominal)', val: 2900 },
       { id: 'aiall', name: '🤖 Global Private AI Investment (2025)', val: 581.7 },
       { id: 'aius', name: '🇺🇸 US Private AI Investment (2025)', val: 285.9 },
-      { id: 'peace', name: '🕊️ Global Peacebuilding & Peacekeeping', val: 49.2 },
-      { id: 'aicn', name: '🇨🇳 China Private AI Investment (2025)', val: 12.4 }
+      { id: 'aicn', name: '🇨🇳 China AI Investment (Private + State, 2025)', val: 98.0 },
+      { id: 'peace', name: '🕊️ Global Peacebuilding & Peacekeeping', val: 49.2 }
     ]
   };
 
@@ -2312,7 +2318,7 @@ button, select, input { font-family: inherit; color: inherit; }
     [23,'GSMA — State of Mobile Internet Connectivity (2025–26)','AI & Tech','Official','https://www.gsma.com/r/somic/','4.8B mobile internet users vs. 3.4B (~41%) not using mobile internet on their own device.'],
     [24,'Microsoft AI Economy Institute — Global AI Diffusion Report (Q2 2026)','AI & Tech','Official','https://www.microsoft.com/en-us/research/','Working-age AI diffusion: UAE 73.3%, Singapore 64.3%, US 33.0%, Global North 28.8% vs. Global South 16.2%; 69%/31% traffic split.'],
     [25,'World Bank & UNCTAD — Digital Progress & AI Compute Divide (2025–26)','AI & Tech','Official','https://unctad.org/','<0.1% low-income data center share, 20,000× server gap, ~50× ChatGPT usage ratio, English token bias.'],
-    [26,'Stanford HAI — AI Index Report 2026','AI & Tech','Official','https://hai.stanford.edu/ai-index','2025 global private AI investment ($581.7B): US $285.9B (49.1%) vs. China $12.4B (2.1%).'],
+    [26,'Stanford HAI — AI Index Report 2026','AI & Tech','Official','https://hai.stanford.edu/ai-index','2025 global private AI investment ($581.7B): US $285.9B vs. China $12.4B private VC (report notes private figures understate China\'s state guidance funds).'],
     [27,'FAO — State of Food Security and Nutrition in the World (SOFI 2026)','Life Gaps','Official','https://www.fao.org/publications/sofi/','~2.10B people globally experiencing moderate or severe food insecurity.'],
     [28,'WHO / IEA — Tracking SDG 7: Clean Cooking Report (2026)','Life Gaps','Official','https://trackingsdg7.esmap.org/','~2.00B people globally still lacking access to clean cooking fuels and technologies.'],
     [29,'ACLED — Conflict Index & Exposure Report (2025–26)','War & Politics','Official','https://acleddata.com/','1 in 6 humans (~1.37B) directly exposed to armed conflict; active coups & political violence tracking.'],
@@ -2320,7 +2326,8 @@ button, select, input { font-family: inherit; color: inherit; }
     [31,'UNHCR — Global Trends: Forced Displacement (2026)','War & Politics','Official','https://www.unhcr.org/global-trends','117.8M forcibly displaced people (1 in 70 humans): 68.7M IDPs, 41.6M refugees, 9.0M asylum seekers.'],
     [32,'V-Dem Institute — Democracy Report 2026','War & Politics','Official','https://www.v-dem.net/','74% in autocracies (28% Closed, 46% Electoral), 26% in democracies (19% Electoral, 7% Liberal); 41% in 44 autocratizing nations.'],
     [33,'Uppsala Conflict Data Program (UCDP) — Organized Violence 2026','War & Politics','Official','https://ucdp.uu.se/','65 active state-based armed conflicts; 244,600 killed in 2025 (~94.7K Ukraine, ~76.5K one-sided civilian violence).'],
-    [34,'Institute for Economics & Peace — Global Peace Index 2026','War & Politics','Official','https://www.visionofhumanity.org/','$21.81T/yr economic impact of violence (10.5% GDP); $2.9T nominal ($9.5T PPP) military spend vs. $49.2B peacebuilding.']
+    [34,'Institute for Economics & Peace — Global Peace Index 2026','War & Politics','Official','https://www.visionofhumanity.org/','$21.81T/yr economic impact of violence (10.5% GDP); $2.9T nominal ($9.5T PPP) military spend vs. $49.2B peacebuilding.'],
+    [35,'Bank of America Securities & Rhodium Group — China AI Capex & Financing (2025–26)','AI & Tech','Estimate','https://rhg.com/research/examining-chinas-ai-financing/','China 2025 total AI capital spending estimated up to ~$98B (~700B yuan), including ~$56B (~400B yuan) in direct government/state-backed funds plus Big Tech/SOE capex; Rhodium projects ~$139B in 2026 with >60% of AI chip/server equity state-affiliated.']
   ];
 
   /* ========== RENDER FUNCTIONS ========== */
@@ -2645,16 +2652,32 @@ button, select, input { font-family: inherit; color: inherit; }
         <div class="bar-track"><div class="bar-fill" style="width:${d.p}%;background:#7C3AED"></div></div>
       </div>`).join('');
 
-    const caps = [
-      { c: '🇺🇸 United States', b: 285.9, col: '#6366F1' },
-      { c: '🌍 Rest of World Combined', b: 283.4, col: '#0284C7' },
-      { c: '🇨🇳 China', b: 12.4, col: '#EA580C' }
+    const inclState = state.t7CapMode !== 'priv';
+    const totalCap = inclState ? 667.3 : 581.7;
+    const caps = inclState ? [
+      { c: '🇺🇸 United States (Private VC/PE)', b: 285.9, col: '#6366F1' },
+      { c: '🌍 Rest of World (Private VC/PE)', b: 283.4, col: '#0284C7' },
+      { c: '🇨🇳 China (Private $12.4B + State & SOE Capex ~$85.6B)', b: 98.0, privB: 12.4, stateB: 85.6, col: '#EA580C', stateCol: '#F59E0B' }
+    ] : [
+      { c: '🇺🇸 United States (Private Only)', b: 285.9, col: '#6366F1' },
+      { c: '🌍 Rest of World Combined (Private Only)', b: 283.4, col: '#0284C7' },
+      { c: '🇨🇳 China (Private VC Only — Excludes State Funds)', b: 12.4, col: '#EA580C' }
     ];
-    document.getElementById('t7-cap').innerHTML = caps.map(x => `
-      <div class="bar-row">
-        <div class="bar-meta"><span class="bar-name">${x.c}</span><span class="bar-val" style="color:${x.col}">${fmtMoney(x.b, 581.7)}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(x.b/581.7)*100}%;background:${x.col}"></div></div>
-      </div>`).join('');
+    document.getElementById('t7-cap').innerHTML = caps.map(x => {
+      const trackHtml = x.stateB
+        ? `<div class="bar-fill" style="width:${(x.privB/totalCap)*100}%;background:${x.col}" title="Private VC: $12.4B"></div><div class="bar-fill" style="width:${(x.stateB/totalCap)*100}%;background:${x.stateCol}" title="State funds & SOE/Big Tech capex: ~$85.6B"></div>`
+        : `<div class="bar-fill" style="width:${(x.b/totalCap)*100}%;background:${x.col}"></div>`;
+      return `<div class="bar-row">
+        <div class="bar-meta"><span class="bar-name">${x.c}</span><span class="bar-val" style="color:${x.col}">${fmtMoney(x.b, totalCap)}</span></div>
+        <div class="bar-track">${trackHtml}</div>
+      </div>`;
+    }).join('');
+    const capNote = document.getElementById('t7-cap-note');
+    if (capNote) {
+      capNote.innerHTML = inclState
+        ? '<strong>Why state spending matters:</strong> Stanford HAI tracks only <strong>$12.4B</strong> in Chinese private VC deals and explicitly warns this understates China\'s total. Including ~<strong>$56B</strong> in direct government/state guidance funds plus Big Tech &amp; SOE capex brings China\'s 2025 AI spending to ~<strong>$98B</strong> (up to ~$139B projected in 2026) <button class="cite" data-src="26">[26]</button><button class="cite" data-src="35">[35]</button>.'
+        : '<strong>Private-only caveat:</strong> Stanford AI Index 2026 counts private VC/PE deals &gt;$1.5M ($285.9B US vs. $12.4B China) and notes this <em>omits</em> China\'s state guidance funds, state-bank loans, and Big Tech/SOE data-center capex. Switch to <strong>Incl. China State</strong> for the fuller picture <button class="cite" data-src="26">[26]</button><button class="cite" data-src="35">[35]</button>.';
+    }
   }
 
   function renderTab8() {
@@ -3092,7 +3115,7 @@ button, select, input { font-family: inherit; color: inherit; }
   function renderSources() {
     const cats = ['all', 'Settlement', 'Life Gaps', 'Passports', 'Flying', 'Carbon', 'Jobs', 'AI & Tech', 'War & Politics'];
     document.getElementById('src-filters').innerHTML = cats.map(c =>
-      `<button class="pill ${state.srcFilter===c?'active':''}" data-sf="${c}">${c==='all'?'All (34)':c}</button>`
+      `<button class="pill ${state.srcFilter===c?'active':''}" data-sf="${c}">${c==='all'?'All (35)':c}</button>`
     ).join('');
     const q = (document.getElementById('src-search').value || '').toLowerCase();
     const list = SOURCES.filter(s =>
@@ -3396,6 +3419,7 @@ button, select, input { font-family: inherit; color: inherit; }
       bindPills('t6-ecosort', 't6EcoSort', renderTab6, 'sort');
       bindPills('t7-lens', 't7Lens', renderTab7, 'lens');
       bindPills('t7-sim-pills', 't7Tier', renderTab7, 'tier');
+      bindPills('t7-cap-mode', 't7CapMode', renderTab7, 'mode');
       bindPills('t8-scales', 't8Scale', renderTab8, 'scale');
       bindPills('t8-radar-filter', 't8Radar', renderTab8, 'rf');
       bindPills('t9-cat', 't9Cat', renderScaleCompare, 'cat');
@@ -3479,8 +3503,9 @@ button, select, input { font-family: inherit; color: inherit; }
           ['What counts as "informal" employment?', 'Workers without formal contracts, social security, or labor protections — including smallholder farmers, street vendors, and gig/casual laborers (~58% of the global workforce).']
         ],
         t7: [
+          ['Why does China\'s AI investment include state & SOE funding?', 'Stanford AI Index 2026 counts only private VC/PE startup deals ($12.4B for China vs. $285.9B for the US) and explicitly warns this understates China\'s spending. Bank of America Securities estimates China\'s total 2025 AI capital spending at up to ~$98B (~700B yuan), including ~$56B in direct government/state guidance funds plus Big Tech and SOE data-center capex (with Rhodium Group projecting ~$139B in 2026). Use the "Incl. China State" vs. "Private Only" toggle to compare both views.'],
           ['Why are 2 billion people still offline if smartphones are everywhere?', 'Connectivity divides into a "coverage gap" (no mobile broadband signal) and a much larger "usage gap" (signal exists, but handsets, data plans, electricity, or digital literacy remain unaffordable).'],
-          ['How is AI compute share estimated?', 'Based on tracked frontier data-center GPU clusters and private AI investment flows (Stanford AI Index & Epoch AI), which are heavily concentrated in the US and China.']
+          ['How is AI compute share estimated?', 'Based on tracked frontier data-center GPU clusters and AI infrastructure capex (Stanford AI Index, Epoch AI, and Rhodium Group), which are heavily concentrated in the US and China.']
         ],
         t8: [
           ['How is "War in Parents\' Memory" calculated?', 'It groups countries by the most recent major armed conflict or coup on their territory across 4 time horizons (Active now, Last 5 yrs, Last 20 yrs, and Post-1945/Parents\' memory) using ACLED and UCDP conflict datasets.'],
@@ -3491,7 +3516,7 @@ button, select, input { font-family: inherit; color: inherit; }
           ['How do True Area Circles work?', 'Circle radius is scaled by the square root of each value (r ∝ √value) so the visual AREA of each circle is accurately proportional to the ratio between the two numbers.']
         ],
         t10: [
-          ['Where do all the numbers on this site come from?', 'Every metric is linked to one of the 34 primary sources listed in this tab (UN DESA, WHO/UNICEF, IPCC, Global Carbon Project, ILO, ITU, V-Dem, UNHCR, ACLED, Stanford AI Index, etc.).'],
+          ['Where do all the numbers on this site come from?', 'Every metric is linked to one of the 35 primary sources listed in this tab (UN DESA, WHO/UNICEF, IPCC, Global Carbon Project, ILO, ITU, V-Dem, UNHCR, ACLED, Stanford AI Index, etc.).'],
           ['Can I download the raw data?', 'Yes! Click "⬇️ Download Full CSV" in Tab 10 to export the structured datasets with source IDs and URLs.']
         ]
       };
